@@ -474,7 +474,7 @@
         <div class="card">
             <form id="auditForm" onsubmit="event.preventDefault(); runAudit();">
                 <div class="form-row">
-                    <div class="form-group">
+                    <div class="form-group" style="flex: 1;">
                         <label class="form-label" for="pageType">監査対象の種類 <span>*</span></label>
                         <select class="form-control" id="pageType">
                             <option value="lp">一般的なWeb LP / 単品通販・EC</option>
@@ -482,11 +482,6 @@
                             <option value="cf">クラウドファンディング本文（Makuake / CAMPFIRE等）</option>
                             <option value="letter">オンライン販売レター / サービス案内ページ</option>
                         </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="pageUrl">対象URL（任意）</label>
-                        <input type="url" class="form-control" id="pageUrl" placeholder="https://example.com/page">
-                        <div class="form-hint">未公開ドラフトの場合は空欄で問題ありません</div>
                     </div>
                 </div>
 
