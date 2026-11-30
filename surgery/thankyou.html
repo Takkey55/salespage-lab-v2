@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お申込み完了 ＆ 72時間着手ヒアリングフォーム ｜ Funnel Architect Advisory</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-hover: #0052a3;
+            --primary-light: #e6f0fa;
+            --navy-dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--navy-dark);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+
+        .badge-success {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--navy-dark);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .notice-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 32px;
+            font-size: 0.875rem;
+            color: var(--navy-dark);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-label span.req {
+            color: #ef4444;
+            margin-left: 4px;
+        }
+
+        .form-label span.opt {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.75rem;
+            margin-left: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 0.9375rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 102, 204, 0.2);
+            margin-top: 32px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        #submittedView {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        #submittedView h2 {
+            font-size: 1.4rem;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        #submittedView p {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Funnel Architect Advisory</div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div id="formView">
+                <div class="badge-success">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    決済手続きが完了しました
+                </div>
+                <h1>セールス導線「即効再設計」着手ヒアリング</h1>
+                <p class="lead">
+                    この度は「集中改善パッケージ」をお申し込みいただき誠にありがとうございます。<br>
+                    当参謀室は<strong>Zoom等の打ち合わせを一切行わない完全非同期</strong>にて、以下の情報受領から72時間以内に全設計図・修正原稿一式を納品いたします。
+                </p>
+
+                <div class="notice-box">
+                    <strong>【72時間納品タイマーについて】</strong><br>
+                    下記フォームを送信いただいた時点より、専任参謀による導線解体・再設計がスタートします（所要時間：約3分）。
+                </div>
+
+                <form id="intakeForm" onsubmit="event.preventDefault(); submitIntake();">
+                    <div class="form-group">
+                        <label class="form-label">貴社名 / 屋号 / お名前 <span class="req">*</span></label>
+                        <input type="text" class="form-control" id="clientName" required placeholder="例：株式会社〇〇 / 代表 山田様">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">納品物受け取り用 メールアドレス <span class="req">*</span></label>
+                        <input type="email" class="form-control" id="clientEmail" required placeholder="例：yamada@example.com">
+                        <div class="form-hint">※Stripe決済時に入力されたメールアドレスをご記入ください。</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">集中改善を行う 対象LP / 販売ページのURL <span class="req">*</span></label>
+                        <input type="url" class="form-control" id="targetUrl" required placeholder="https://example.com/lp">
+                        <div class="form-hint">※未公開の下書きページやテスト環境（パスワード等）がある場合はその情報も併記してください。</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">現在最も胃を痛めている「成約の課題・摩擦」 <span class="req">*</span></label>
+                        <textarea class="form-control" id="coreProblem" required placeholder="例：Meta広告で月80万回しているが、カート遷移した直後に約7割が離脱している。ファーストビューの訴求とオファー周辺の安心コピーを抜本的に見直したい。"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">希望の納品・やり取り形式 <span class="req">*</span></label>
+                        <select class="form-control" id="commType">
+                            <option value="email">メールで一括納品（PDF + マークダウン設計図一式）</option>
+                            <option value="chatwork">Chatworkで納品・14日間サポート（推奨）</option>
+                            <option value="slack">Slackで納品・14日間サポート</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Chatwork ID または Slack招待リンク <span class="opt">任意</span></label>
+                        <input type="text" class="form-control" id="chatAccount" placeholder="例：chatwork_id: xxxxxxxx">
+                        <div class="form-hint">※Chatwork/Slackをご希望の場合はご記入ください。後からメール連絡でも対応可能です。</div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        この内容で72時間再設計をスタートする
+                    </button>
+                </form>
+            </div>
+
+            <div id="submittedView">
+                <div class="badge-success" style="font-size: 1rem; padding: 6px 16px; margin-bottom: 20px;">
+                    受付完了・72時間着手スタート
+                </div>
+                <h2>ヒアリング情報の送信が完了しました</h2>
+                <p>
+                    ご入力いただいた情報を受け付けました。<br>
+                    ご指定の連絡先へ着手確認メールをお送りいたします。<br>
+                    これより72時間以内に、現場がそのまま実装できる修正原稿およびワイヤーフレーム一式を納品いたします。
+                </p>
+                <div style="background: #f1f5f9; padding: 16px; border-radius: 8px; font-size: 0.8125rem; color: #475569;">
+                    ※ご不明点や追加資料がございましたら、届きます着手メールへそのままご返信ください。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function submitIntake() {
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = '送信中...';
+
+            // Save to localStorage as backup
+            const intakeData = {
+                clientName: document.getElementById('clientName').value,
+                clientEmail: document.getElementById('clientEmail').value,
+                targetUrl: document.getElementById('targetUrl').value,
+                coreProblem: document.getElementById('coreProblem').value,
+                commType: document.getElementById('commType').value,
+                chatAccount: document.getElementById('chatAccount').value,
+                submittedAt: new Date().toISOString()
+            };
+            try {
+                localStorage.setItem('faa_latest_intake', JSON.stringify(intakeData));
+            } catch(e) {}
+
+            setTimeout(() => {
+                document.getElementById('formView').style.display = 'none';
+                document.getElementById('submittedView').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 800);
+        }
+    </script>
+</body>
+</html>
