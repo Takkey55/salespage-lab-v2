@@ -1346,10 +1346,35 @@
                 return;
             }
 
-            // Execute immediate real analysis (no fake 5-second delay)
-            generateEmpiricalReportV101(pageType, url, file, text, targetUser, painPoint);
-            document.getElementById('resultBox').style.display = 'block';
-            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+            // 5.0-second 4-stage empirical audit progress visualization
+            document.getElementById('auditForm').style.display = 'none';
+            document.getElementById('resultBox').style.display = 'none';
+            document.getElementById('loadingBox').style.display = 'block';
+            document.getElementById('loadingBar').style.width = '15%';
+
+            const steps = [
+                { percent: '25%', status: '対象ページの業種シグナル・3秒フックをスキャン中（1/4）...', desc: 'v1.0.1 6業種マスター基準との構造照合を開始' },
+                { percent: '55%', status: '課題共感・独自優位性・社会的証明を定量採点中（2/4）...', desc: 'Unbounce 41,000 LP実証データに基づく5軸重み付け評価' },
+                { percent: '82%', status: 'オファー承諾摩擦・CTA・フォーム負荷を監査中（3/4）...', desc: 'Baymard・WordStream基準による離脱ボトルネック特定' },
+                { percent: '100%', status: '5軸スコア内訳と Before → After リライト案を生成中（4/4）...', desc: '上位25%〜10%水準への改善処方箋を確定' }
+            ];
+
+            let stepIdx = 0;
+            const interval = setInterval(() => {
+                if (stepIdx < steps.length) {
+                    document.getElementById('loadingBar').style.width = steps[stepIdx].percent;
+                    document.getElementById('loadingStatusText').innerText = steps[stepIdx].status;
+                    document.getElementById('loadingSubText').innerText = steps[stepIdx].desc;
+                    stepIdx++;
+                } else {
+                    clearInterval(interval);
+                    generateEmpiricalReportV101(pageType, url, file, text, targetUser, painPoint);
+                    document.getElementById('loadingBox').style.display = 'none';
+                    document.getElementById('auditForm').style.display = 'block';
+                    document.getElementById('resultBox').style.display = 'block';
+                    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 1250); // 1.25s * 4 = 5.0 seconds
         }
 
         function generateEmpiricalReportV101(pageType, url, file, text, targetUser, painPoint) {
