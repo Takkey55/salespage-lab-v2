@@ -626,8 +626,713 @@
         </div>
         <p style="margin-top: 6px;">&copy; 2026 Funnel Architect Advisory. All rights reserved.</p>
     </footer>
-
     <script>
+        const BENCHMARK_MASTER = {
+  "schema_version": "1.0.1",
+  "last_updated": "2026-11-27",
+  "data_governance": {
+    "primary_sources": [
+      "Unbounce Conversion Benchmark Report (2024, 41,000 LPs, 464M visits, 57M conversions, Jul 2023-Jul 2024)",
+      "WordStream / LocaliQ Search & Meta Ads Benchmarks (2026, 13,474 US campaigns, Apr 2025-Mar 2026)",
+      "First Page Sage B2B Conversion Rates by Industry (2026, 24 industries, Jan 2022-Aug 2025)",
+      "Ruler Analytics Conversion Rate Benchmarks (May 2026, 110M+ sessions, 5M+ conversions)",
+      "Baymard Institute Checkout Usability Research (2026 update, 14-year tracking)",
+      "Domestic Japanese LPO Agencies (Grill, Leango, Simplique) & Consumer Affairs Agency Guidelines"
+    ],
+    "benchmark_caveat": "Independent CRO benchmark studies publish medians, averages, top 25% (quartile), or top 10% (decile) thresholds rather than an isolated 'top 5%' raw percentile across all six verticals. Japanese domestic figures for repeat-D2C form-integrated LPs and LINE-funnel coaching LPs rely on domestic practitioner/vendor benchmarks where large-scale independent audits are unavailable. Scoring weights are system-design heuristics calibrated to empirical bottlenecks.",
+    "denominator_standard": "Compare dedicated LP visit CVR against Unbounce LP benchmarks, whole-site visitor-to-lead against First Page Sage/HockeyStack, and paid-click CVR against WordStream/LocaliQ."
+  },
+  "cross_industry_rules": {
+    "all_industry_lp_median_cvr_pct": 6.6,
+    "all_industry_lp_top_25_pct_unbounce": 11.4,
+    "all_industry_lp_top_25_pct_secondary": 11.45,
+    "all_industry_lp_top_10_pct_range": "10.0-15.0+",
+    "all_industry_google_search_ads_avg_cvr_pct": 8.18,
+    "domestic_general_site_cvr_range_pct": "2.0-3.0",
+    "first_impression_window_seconds": "3-5",
+    "mobile_traffic_share_pct": 82.9,
+    "mobile_speed_abandonment_threshold_sec": 3,
+    "mobile_abandonment_rate_over_3s_pct": 53.0,
+    "difficult_words_cvr_correlation_pct": -24.3,
+    "optimal_readability_grade": "5th-7th grade (plain language, minimal jargon)",
+    "global_ec_cart_abandonment_pct": 70.19,
+    "lead_response_5min_vs_nextday_cvr_pct": {
+      "within_5_min": 21.0,
+      "next_day": 2.3,
+      "source_type": "Industry compilation (Angarum Media 2026)"
+    }
+  },
+  "industries": [
+    {
+      "industry_id": "b2b_saas",
+      "industry_name_ja": "B2B SaaS・ITツール・業務効率化システム",
+      "business_model": "B2Bリード獲得（無料トライアル／資料請求／デモ申込）",
+      "primary_cv_actions": [
+        "無料トライアル申込",
+        "サービス資料ダウンロード",
+        "デモ・商談予約",
+        "無料アカウント作成"
+      ],
+      "classification_signals": [
+        "無料トライアル",
+        "アカウント作成",
+        "デモを申し込む",
+        "資料ダウンロード",
+        "資料請求",
+        "業務効率化",
+        "DX推進",
+        "クラウド",
+        "SaaS",
+        "API連携",
+        "セキュリティ",
+        "ISMS",
+        "初期費用0円",
+        "月額",
+        "導入社数",
+        "工数削減",
+        "無料プラン",
+        "今すぐ無料で始める"
+      ],
+      "cvr_benchmarks": {
+        "industry_average_or_median": {
+          "unbounce_lp_median_pct": 3.8,
+          "first_page_sage_whole_site_pct": 1.1,
+          "ruler_call_inclusive_software_pct": 7.6,
+          "domestic_trial_lp_range_pct": "2.0-6.0",
+          "domestic_demo_doc_lp_range_pct": "0.5-2.0"
+        },
+        "top_tier_winning_reference": {
+          "unbounce_top_25_pct": 11.6,
+          "icp_focused_top_10_pct_range": "8.0-15.0",
+          "unbounce_email_channel_median_pct": 16.9,
+          "diagnostic_target_note": "No standalone top-5% primary stat; use 10.0-15.0%+ for self-serve/warm trial LPs and 4.0-6.0%+ for cold demo/document LPs."
+        }
+      },
+      "first_view_requirements": {
+        "target_audience_clarity": "対象業種・企業規模・担当部門を明記",
+        "quantitative_value_prop": "削減時間・コスト・ROIなどの定量的ベネフィット見出し",
+        "visual_product_proof": "実際のUI画面キャプチャまたは簡潔な製品操作デモ動画",
+        "authority_indicators": "導入社数・継続率・顧客企業ロゴ帯",
+        "cta_and_microcopy": "単一視認色CTA＋『クレジットカード登録不要』などの摩擦除去コピー"
+      },
+      "top_3_drop_off_bottlenecks": [
+        {
+          "rank": 1,
+          "pattern": "料金体系・プランの不透明さ",
+          "psychological_mechanism": "料金ページは全トラフィックの16.5%を占め3.8%で成約する高検討箇所であり、価格レンジ非公開の『要問い合わせ』のみでは社内稟議の初期選考から脱落する"
+        },
+        {
+          "rank": 2,
+          "pattern": "過剰なフォーム項目数（7〜12項目以上）",
+          "psychological_mechanism": "企業住所・従業員数・電話番号の必須入力が認知負荷を高め、情報収集層の途中離脱を招く（12→6項目や3項目化が有効）"
+        },
+        {
+          "rank": 3,
+          "pattern": "専門用語・機能スペックの羅列",
+          "psychological_mechanism": "難解な語句はCVRと-24.3%の負の相関を持ち、SaaSでは平易なコピー(12.9%)に比べ専門的コピー(2.1%)は大きく落ち込む"
+        }
+      ],
+      "required_social_proof": [
+        "導入企業数・継続率の数値実績とロゴ一覧",
+        "同業界・同規模企業の導入事例（導入前後の定量ROI）",
+        "G2等の第三者レビュー評価（SQL化率+22%・成約率+21%実績）",
+        "ISMS / Pマーク / SOC2等のセキュリティ認証情報"
+      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "検討温度差に応じた二段階CTA（即利用層：カード不要の無料トライアル／情報収集層：短時間で読める資料ダウンロード）",
+        "risk_reversal_tactics": [
+          "クレジットカード登録不要・自動課金なし明記",
+          "初期費用・最低契約期間の明示",
+          "導入サポートやオンボーディング支援の明記"
+        ],
+        "optimal_form_fields": "3-6",
+        "recommended_faq_count": "6-10",
+        "microcopy_examples": [
+          "クレジットカード登録不要・無料トライアル",
+          "入力は3項目のみ・すぐに資料ダウンロード",
+          "資料請求後の強引な営業電話は行いません"
+        ]
+      },
+      "scoring_weights": {
+        "hook": 20,
+        "problem_and_empathy": 15,
+        "solution_and_usp": 25,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 20,
+        "total": 100
+      }
+    },
+    {
+      "industry_id": "b2b_consulting_agency",
+      "industry_name_ja": "B2B コンサルティング・マーケティング支援・制作代行",
+      "business_model": "B2B高単価無形支援（個別相談／診断／ホワイトペーパー）",
+      "primary_cv_actions": [
+        "無料診断・課題チェック",
+        "ホワイトペーパー・事例集DL",
+        "無料個別相談・壁打ち予約",
+        "お見積り・問い合わせ"
+      ],
+      "classification_signals": [
+        "コンサルティング",
+        "運用代行",
+        "伴走支援",
+        "制作代行",
+        "戦略設計",
+        "無料相談",
+        "個別相談",
+        "壁打ち",
+        "無料診断",
+        "ホワイトペーパー",
+        "お役立ち資料",
+        "ROI",
+        "ROAS",
+        "リード獲得",
+        "成約率改善",
+        "成功事例",
+        "お見積り・ご相談"
+      ],
+      "cvr_benchmarks": {
+        "industry_average_or_median": {
+          "unbounce_prof_services_lp_median_pct": 6.1,
+          "wordstream_business_services_search_pct": 4.85,
+          "agency_consulting_estimate_pct": "5.5-6.2",
+          "domestic_prof_services_range_pct": "4.0-5.0",
+          "domestic_direct_consulting_inquiry_pct": "0.5-1.5"
+        },
+        "top_tier_winning_reference": {
+          "b2b_services_top_quartile_range_pct": "9.0-12.0",
+          "unbounce_email_prof_services_pct": 14.0,
+          "diagnostic_target_note": "No standalone top-5% primary stat; use 9.0-12.0%+ for strategy-call/assessment LPs and 3.0%+ for direct high-ticket inquiry LPs."
+        }
+      },
+      "first_view_requirements": {
+        "target_audience_clarity": "支援対象となる業界・フェーズ・規模の特化宣言",
+        "quantitative_value_prop": "支援実績に基づく定量的成果や改善指標の提示",
+        "authority_indicators": "支援社数・コンサルタントの顔写真と実績・メディア掲載",
+        "cta_and_microcopy": "商談よりも低心理負荷の『無料診断/事例集DL』＋『売り込み一切なし』明記"
+      },
+      "top_3_drop_off_bottlenecks": [
+        {
+          "rank": 1,
+          "pattern": "初手での『個別相談・商談予約』の強要（コミットメント・ギャップ）",
+          "psychological_mechanism": "情報収集段階の担当者にとって面談は時間投資と営業される警戒心が大きく、即離脱を引き起こす"
+        },
+        {
+          "rank": 2,
+          "pattern": "料金目安・契約期間・クライアント側稼働工数の不透明さ",
+          "psychological_mechanism": "予算感や社内リソース負担が読めないため、相談や稟議の前提条件を判断できない"
+        },
+        {
+          "rank": 3,
+          "pattern": "汎用コピーによる独自性・専門性の欠如",
+          "psychological_mechanism": "抽象的な総合支援訴求では競合との違いが見えず、自社固有の課題を解決できる確信が持てない"
+        }
+      ],
+      "required_social_proof": [
+        "同業界・類似課題の具体的な支援事例（Before課題→施策→After定量数値）",
+        "顧客企業の顔写真付き推薦コメント（CXL研究で記憶定着p=0.0035）",
+        "コンサルタント・専門チームの経歴、登壇、書籍、第三者表彰実績",
+        "取引先企業ロゴ一覧"
+      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "中間コンバージョン設計（無料診断、チェックリスト、ホワイトペーパーは商談直訴比2〜3倍のCVR傾向）",
+        "risk_reversal_tactics": [
+          "『強引な営業・後追い電話なし』の明文化",
+          "料金プラン目安（月額レンジ・最低契約期間）と支援体制の公開",
+          "スポット診断や初月トライアル等の低リスク導線"
+        ],
+        "optimal_form_fields": "3-5",
+        "microcopy_examples": [
+          "まずは現状の課題が分かる『無料診断レポート』を受け取る",
+          "他社様との相見積もり・情報収集段階でも歓迎です",
+          "営業電話は一切いたしません（メールでの資料送付のみ）"
+        ]
+      },
+      "scoring_weights": {
+        "hook": 20,
+        "problem_and_empathy": 20,
+        "solution_and_usp": 30,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 10,
+        "total": 100
+      }
+    },
+    {
+      "industry_id": "d2c_repeat_ecommerce",
+      "industry_name_ja": "D2C物販・単品リピート通販（美容・健康食品・ガジェット等）",
+      "business_model": "ダイレクト課金（初回限定オファー／定期コース・フォーム一体型LP）",
+      "primary_cv_actions": [
+        "初回限定価格での定期購入申込",
+        "単品お試し購入",
+        "フォーム一体型LP内での決済完了"
+      ],
+      "classification_signals": [
+        "初回限定",
+        "定期コース",
+        "定期便",
+        "回数縛りなし",
+        "いつでも解約OK",
+        "全額返金保証",
+        "送料無料",
+        "今すぐ購入",
+        "カートに入れる",
+        "お申し込みフォーム",
+        "F2",
+        "お悩み",
+        "満足度",
+        "累計販売",
+        "成分",
+        "医薬部外品",
+        "特定商取引法",
+        "Amazon Pay",
+        "後払い"
+      ],
+      "cvr_benchmarks": {
+        "industry_average_or_median": {
+          "unbounce_ecommerce_lp_median_pct": 4.2,
+          "unbounce_beauty_fashion_lp_median_pct": 1.3,
+          "unbounce_food_beverage_lp_median_pct": 7.1,
+          "littledata_shopify_whole_store_median_pct": 1.4,
+          "domestic_general_ec_range_pct": "1.0-3.0"
+        },
+        "top_tier_winning_reference": {
+          "unbounce_ecommerce_top_25_pct": 11.4,
+          "shopify_whole_store_top_10_pct": 4.7,
+          "domestic_branded_search_avg_pct": 10.0,
+          "diagnostic_target_note": "No independent Japanese repeat-D2C LP top-5% dataset exists; use 4.0-6.0%+ for cold social/display LPs and 10.0-15.0%+ for advertorial-warmed or branded search LPs."
+        }
+      },
+      "first_view_requirements": {
+        "message_match": "広告クリエイティブの訴求文言・画像トーンとLPファーストビューの完全一致",
+        "offer_and_subscription_clarity": "初回特別価格の明示と、定期購入の旨・2回目以降価格・縛り有無を初回価格と同等視認性で表示（特商法順守）",
+        "authority_indicators": "累計販売数・ランキング受賞（調査概要注記付き）",
+        "cta_and_microcopy": "フォームへ即移動するCTA＋『回数縛りなし』『送料無料』『全額返金保証』"
+      },
+      "top_3_drop_off_bottlenecks": [
+        {
+          "rank": 1,
+          "pattern": "定期縛り・2回目以降価格・送料の隠蔽によるカート直前離脱",
+          "psychological_mechanism": "Baymard調査でカート離脱の40%は追加費用過多・12%は総額不明が原因。さらに改正特商法違反の表示は不信感と契約取消リスクを生む"
+        },
+        {
+          "rank": 2,
+          "pattern": "LPから別カートページへの画面遷移",
+          "psychological_mechanism": "購買意欲が高まった状態で別ページへ遷移・強制会員登録（離脱理由18%）を求めると、約7割がフォーム段階で離脱する"
+        },
+        {
+          "rank": 3,
+          "pattern": "決済フォームの入力負荷と決済手段不足",
+          "psychological_mechanism": "長すぎるチェックアウト（米国平均23.48要素 vs 理想12〜14要素が離脱17%）、カード情報への不信（19%）、決済手段不足（9%）が決済完了を阻む"
+        }
+      ],
+      "required_social_proof": [
+        "写真付きユーザーレビュー・UGC（SNS投稿や使用実感の声）",
+        "成分・機能・第三者試験データ（薬機法・景表法・健康増進法の適正範囲内）",
+        "専門家・開発者コメント（ステマ規制対応のPR・関与表記明示）",
+        "累計販売実績・満足度調査（調査方法・N数・期間の注記必須）"
+      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "LP下部埋め込み型『フォーム一体型LP』＋初回大幅割引オファー＋回数縛りなし定期コース",
+        "risk_reversal_tactics": [
+          "改正特商法準拠の最終確認画面6項目（各回および総分量・価格・支払時期・引渡時期・申込期間・解約条件）の明示",
+          "定期購入の回数縛りなし・スキップ/周期変更/Webマイページ解約対応",
+          "全額返金保証（適用条件の明確化）および送料無料",
+          "Amazon Pay / Apple Pay / 後払い等の多様な決済手段"
+        ],
+        "optimal_checkout_elements": "12-14",
+        "microcopy_examples": [
+          "定期回数のお約束（縛り）はありません・次回発送前の変更OK",
+          "郵便番号で住所を自動入力・フォーム一体型でそのまま完了",
+          "返品・全額返金保証の条件明記で安心お試し"
+        ]
+      },
+      "scoring_weights": {
+        "hook": 25,
+        "problem_and_empathy": 15,
+        "solution_and_usp": 15,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 25,
+        "total": 100
+      }
+    },
+    {
+      "industry_id": "high_ticket_education_coaching",
+      "industry_name_ja": "高単価無形サービス・オンラインスクール・コーチング",
+      "business_model": "2ステップリード獲得（無料動画講座／セミナー／公式LINE登録→個別相談）",
+      "primary_cv_actions": [
+        "公式LINE友だち追加",
+        "無料動画講座・メール講座登録",
+        "無料オンラインセミナー申込",
+        "無料カウンセリング・説明会予約"
+      ],
+      "classification_signals": [
+        "無料動画講座",
+        "オンラインスクール",
+        "コーチング",
+        "LINE登録",
+        "友だち追加",
+        "無料セミナー",
+        "ウェビナー",
+        "個別面談",
+        "無料特典",
+        "カリキュラム",
+        "受講生の声",
+        "未経験から",
+        "キャリア",
+        "スキル習得",
+        "期間限定",
+        "今すぐ無料で受け取る",
+        "定員"
+      ],
+      "cvr_benchmarks": {
+        "industry_average_or_median": {
+          "unbounce_education_lp_median_pct": 8.4,
+          "wordstream_education_search_pct": 13.14,
+          "wordstream_meta_education_leads_pct": "10.08-15.87",
+          "domestic_general_education_site_pct": 3.3,
+          "domestic_practitioner_optin_baseline_pct": 10.0
+        },
+        "top_tier_winning_reference": {
+          "unbounce_education_email_pct": 14.1,
+          "domestic_practitioner_b2c_optin_target_pct": "15.0+",
+          "diagnostic_target_note": "No independent Japanese coaching/LINE opt-in top-5% dataset exists; practitioner target puts strong B2C opt-in LPs at 15.0%+ (and direct seminar/consultation booking LPs at 6.0-10.0%+)."
+        }
+      },
+      "first_view_requirements": {
+        "target_and_transformation": "現在の悩み（Before）と習得後の具体的未来（After）の明確な約束",
+        "tangible_lead_magnet_visual": "無料動画・PDF教材・特典パックのモックアップ画像とボリューム明示",
+        "authority_indicators": "指導実績数・受講生成果・講師の顔写真と実績",
+        "cta_and_microcopy": "『LINEで無料動画を受け取る』＋『完全無料・いつでもブロック可能』"
+      },
+      "top_3_drop_off_bottlenecks": [
+        {
+          "rank": 1,
+          "pattern": "LP段階でいきなり高額講座販売や個別面談・前金を要求",
+          "psychological_mechanism": "教育商材は無料コンテンツ提供では高く成約するが、初手で面談や受講料前払いを求めると警戒心からCVRが急落する"
+        },
+        {
+          "rank": 2,
+          "pattern": "誇大広告・情報商材風の煽り表現による不信感",
+          "psychological_mechanism": "根拠なき収益煽り表現や運営実態の不透明さは、詐欺的商材への警戒心から即離脱と景表法リスクを招く"
+        },
+        {
+          "rank": 3,
+          "pattern": "カリキュラムと登録後ステップの曖昧さ",
+          "psychological_mechanism": "『登録した後に何が届き、どう学べるのか』が具体化されていないと、LINEやメールを登録する心理的リスクが上回る"
+        }
+      ],
+      "required_social_proof": [
+        "受講生の実名/顔出しインタビュー・具体的な変化実績（動画やビフォーアフター事例）",
+        "カリキュラム全体像とサポート体制（添削・質問対応等）の具体的開示",
+        "講師・監修者の実績数値（支援実績、指導年数等）",
+        "特定商取引法に基づく運営会社情報・プライバシーポリシー"
+      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "無料動画講座・診断テンプレート等の具体的『無料特典パック』をフックにしたLINE登録またはメールアドレス単一項目オプトイン",
+        "risk_reversal_tactics": [
+          "個人情報の最小化（LINE友だち追加のみ、またはメール1項目：Unbounce分析で13.4%CV）",
+          "登録後に受け取れる特典リストの明確化",
+          "不要な場合のワンクリック解除・ブロック自由の明記"
+        ],
+        "optimal_form_fields": "1-2 (or LINE 1-tap)",
+        "microcopy_examples": [
+          "友だち追加後、すぐに無料動画講座が届きます",
+          "完全無料・不要になったらいつでもブロック可能です",
+          "メールアドレス入力のみ・すぐに特典を受け取る"
+        ]
+      },
+      "scoring_weights": {
+        "hook": 25,
+        "problem_and_empathy": 25,
+        "solution_and_usp": 20,
+        "offer_and_risk_reversal": 15,
+        "cta_and_flow": 15,
+        "total": 100
+      }
+    },
+    {
+      "industry_id": "legal_professional_b2c",
+      "industry_name_ja": "士業（税理士・弁護士・社労士等）・B2C専門サービス",
+      "business_model": "高緊急度・高専門性リード獲得（無料査定／減額診断／初回相談予約）",
+      "primary_cv_actions": [
+        "初回無料相談予約",
+        "匿名・無料診断（減額/慰謝料/相続税シミュレーター）",
+        "電話相談（Click-to-Call）",
+        "見積もり・問い合わせフォーム送信"
+      ],
+      "classification_signals": [
+        "弁護士",
+        "税理士",
+        "社労士",
+        "司法書士",
+        "行政書士",
+        "無料法律相談",
+        "初回相談無料",
+        "無料査定",
+        "減額診断",
+        "相続",
+        "離婚",
+        "債務整理",
+        "顧問税理士",
+        "助成金",
+        "補助金",
+        "秘密厳守",
+        "24時間受付",
+        "お電話でのご相談"
+      ],
+      "cvr_benchmarks": {
+        "industry_average_or_median": {
+          "unbounce_legal_lp_median_pct": 6.3,
+          "unbounce_finance_lp_median_pct": 8.3,
+          "first_page_sage_legal_whole_site_pct": 7.4,
+          "wordstream_legal_search_pct": 5.55,
+          "ruler_legal_call_inclusive_pct": 7.9,
+          "domestic_prof_services_range_pct": "4.0-5.0"
+        },
+        "top_tier_winning_reference": {
+          "legal_top_quartile_pct": "12.0+",
+          "unbounce_finance_top_25_pct": 26.1,
+          "diagnostic_target_note": "No standalone top-5% primary stat; legal LP conversions are 56.3% phone calls and 43.7% web forms (Ruler 2026). Benchmark consultation LPs against the 12.0%+ legal top-quartile and diagnostic/finance-adjacent LPs up to 26.1%."
+        }
+      },
+      "first_view_requirements": {
+        "practice_area_specificity": "専門分野の明確な絞り込み（例：『相続専門』『交通事故の示談交渉』）",
+        "authority_and_human_trust": "所属会・資格登録情報、解決実績件数、担当専門家の顔写真",
+        "cost_and_urgency_relief": "『初回相談無料』『24時間受付・即日対応』",
+        "dual_cta_and_microcopy": "電話ワンタップボタン＋フォームCTA＋『秘密厳守・ご家族や職場に知られず相談可能』"
+      },
+      "top_3_drop_off_bottlenecks": [
+        {
+          "rank": 1,
+          "pattern": "難解な法律・専門用語による心理的疎外",
+          "psychological_mechanism": "難しい言葉とCVRの-24.3%相関が直撃し、『自分に関係あるか分からない・敷居が高い』と感じて離脱する"
+        },
+        {
+          "rank": 2,
+          "pattern": "報酬体系の不透明さと『相談＝高額請求』への恐怖",
+          "psychological_mechanism": "着手金や成功報酬の目安が書かれていないと、相談ボタンを押した瞬間に契約・高額請求される不安が勝る"
+        },
+        {
+          "rank": 3,
+          "pattern": "電話導線の軽視と返信レスポンスの遅延",
+          "psychological_mechanism": "法務分野はCVの56.3%が電話で発生し、5分以内対応(21%成約)と翌日対応(2.3%)で大きく差が開くため、電話不可や回答遅れは致命傷となる"
+        }
+      ],
+      "required_social_proof": [
+        "具体的な解決事例（相談前の状況・解決プロセス・経済的メリット数値）",
+        "弁護士・税理士等の資格登録番号、顔写真、経歴プロフィール",
+        "依頼者からの感謝の声・アンケート評価",
+        "メディア解説実績・著書・顧問実績"
+      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "本相談前の『匿名・簡易シミュレーター（無料査定・減額診断）』または『完全無料の初回個別相談』",
+        "risk_reversal_tactics": [
+          "着手金0円・完全成功報酬プランまたは明確な料金表の提示",
+          "『相談のみ・他事務所比較中でもOK』『契約の強制なし』明記",
+          "徹底した秘密厳守・匿名相談可・土日夜間対応"
+        ],
+        "optimal_form_fields": "3-4",
+        "microcopy_examples": [
+          "ご相談だけでも歓迎・費用が明確になってからご判断ください",
+          "匿名OK・簡単な質問で無料診断スタート",
+          "秘密厳守｜平日夜間・土日祝も無料相談受付中"
+        ]
+      },
+      "scoring_weights": {
+        "hook": 20,
+        "problem_and_empathy": 20,
+        "solution_and_usp": 25,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 15,
+        "total": 100
+      }
+    },
+    {
+      "industry_id": "local_clinic_realestate_reform",
+      "industry_name_ja": "地域密着型店舗・クリニック・不動産・リフォーム",
+      "business_model": "来店・来場・現地調査・査定予約（エリア限定・相見積もり競合型）",
+      "primary_cv_actions": [
+        "来店・来院・Web予約",
+        "無料カウンセリング申込",
+        "無料見積もり・現地調査依頼",
+        "不動産無料査定・内見予約"
+      ],
+      "classification_signals": [
+        "来店予約",
+        "来場予約",
+        "無料カウンセリング",
+        "Web予約",
+        "空き状況",
+        "無料見積もり",
+        "現地調査",
+        "無料査定",
+        "施工事例",
+        "症例写真",
+        "ビフォーアフター",
+        "駅徒歩",
+        "駐車場",
+        "エリア限定",
+        "完全予約制",
+        "口コミ",
+        "院長",
+        "一級建築士",
+        "内見予約"
+      ],
+      "cvr_benchmarks": {
+        "industry_average_or_median": {
+          "healthcare_lp_median_pct": 5.4,
+          "wordstream_dentists_search_pct": 10.67,
+          "wordstream_home_improvement_search_pct": 8.05,
+          "wordstream_real_estate_search_pct": 3.7,
+          "domestic_beauty_clinic_range_pct": "2.0-5.0",
+          "domestic_real_estate_range_pct": "1.0-2.4"
+        },
+        "top_tier_winning_reference": {
+          "healthcare_top_quartile_pct": "10.0+",
+          "home_improvement_lead_page_benchmark_pct": 7.8,
+          "real_estate_valuation_offer_pct": "8.0-15.0",
+          "real_estate_showing_offer_pct": "3.0-6.0",
+          "home_services_phone_conversion_pct": 46.0,
+          "diagnostic_target_note": "No standalone top-5% primary stat; benchmark healthcare/clinic LPs against 10.0%+ top quartile, home improvement around 8.0%+, real estate valuation LPs at 8.0-15.0%, and showing LPs at 3.0-6.0%."
+        }
+      },
+      "first_view_requirements": {
+        "local_area_and_access": "対応エリア・店舗名・駅徒歩分数・駐車場有無の即時表示",
+        "price_and_menu_anchor": "料金目安・キャンペーン価格（例：『初回カウンセリング0円』『施工費〇〇万円〜』）",
+        "visual_facility_and_staff": "院内・店舗の清潔感ある写真、または院長・施工責任者の顔写真",
+        "cta_and_microcopy": "『空き状況を確認して予約』『無料見積もり』＋地域口コミ評価・『しつこい営業なし』"
+      },
+      "top_3_drop_off_bottlenecks": [
+        {
+          "rank": 1,
+          "pattern": "対応エリア・アクセス・料金目安の不明瞭さ",
+          "psychological_mechanism": "地域限定ニーズのユーザーは『通える場所か』『予算に合うか』を3秒で判断するため、情報欠落は即離脱に繋がる"
+        },
+        {
+          "rank": 2,
+          "pattern": "別ページ遷移の煩雑な予約・見積もりフォーム",
+          "psychological_mechanism": "国内クリニックLPO事例（N=8）でもフォーム埋め込みが最重要改善策であった通り、別ページ遷移や自由記述の多いフォームはスマホ離脱を招く"
+        },
+        {
+          "rank": 3,
+          "pattern": "症例・施工事例と地域口コミの不足による相見積もり敗退",
+          "psychological_mechanism": "リフォーム等の発注者は平均4〜5社で相見積もりを取るため、ビフォーアフター写真や第三者口コミがないと候補から外れる"
+        }
+      ],
+      "required_social_proof": [
+        "地域・物件・施術別の施工事例/症例ビフォーアフター写真（価格・工期・リスク/副作用の併記）",
+        "Googleビジネスプロフィール等の第三者口コミ件数と評価スコア",
+        "医師・院長・一級建築士・宅地建物取引士等の有資格者プロフィール",
+        "地域での創業年数・累計施工/診療実績・アフター保証制度"
+      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "LP内埋め込みフォームまたは選択式ステップフォーム（物件種別・希望日時・悩み選択）＋ワンタップ電話予約の併用",
+        "risk_reversal_tactics": [
+          "『現地調査・見積もり完全無料』『見積もり後のキャンセルOK』",
+          "『机上査定（訪問なし）対応』『強引な営業・訪問販売一切なし』",
+          "施工後の長期保証・医療説明の透明性（自由診療のリスク・総額明記）"
+        ],
+        "optimal_form_fields": "3-5 (or step-form)",
+        "microcopy_examples": [
+          "見積もり後のしつこい営業電話は一切いたしません",
+          "訪問なしの机上査定もOK！簡単入力で依頼完了",
+          "Webから24時間予約受付中・空き枠をすぐ確認"
+        ]
+      },
+      "scoring_weights": {
+        "hook": 25,
+        "problem_and_empathy": 15,
+        "solution_and_usp": 20,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 20,
+        "total": 100
+      }
+    }
+  ]
+};
+
+        function detectIndustryV101(corpus, pageType) {
+            const lower = (corpus || '').toLowerCase();
+            let bestInd = null;
+            let maxHits = 0;
+            let matchedSignals = [];
+
+            for (const ind of BENCHMARK_MASTER.industries) {
+                let hits = [];
+                for (const sig of ind.classification_signals) {
+                    if (lower.includes(sig.toLowerCase())) {
+                        hits.push(sig);
+                    }
+                }
+                if (hits.length > maxHits) {
+                    maxHits = hits.length;
+                    bestInd = ind;
+                    matchedSignals = hits;
+                }
+            }
+
+            if (!bestInd) {
+                if (pageType === 'note') {
+                    bestInd = BENCHMARK_MASTER.industries.find(i => i.industry_id === 'high_ticket_education_coaching');
+                } else if (pageType === 'cf' || pageType === 'lp') {
+                    bestInd = BENCHMARK_MASTER.industries.find(i => i.industry_id === 'd2c_repeat_ecommerce');
+                } else {
+                    bestInd = BENCHMARK_MASTER.industries.find(i => i.industry_id === 'b2b_consulting_agency');
+                }
+            }
+            return { industry: bestInd, matchedSignals };
+        }
+
+        function evaluateFiveAxes(ind, text, url, targetUser) {
+            const w = ind.scoring_weights;
+            const corpus = (text || '') + ' ' + (url || '');
+            const lines = (text || '').split(/
++/).map(l => l.trim()).filter(l => l.length > 0);
+            const firstLine = lines[0] || (url ? url : '（入力テキストなし）');
+
+            // Empirical signal checks on actual input
+            const hasNumber = /[0-9０-９]+(%|％|円|万|時間|日|社|名|倍|件)/.test(corpus);
+            const hasRiskReversal = /(無料|返金|縛りなし|解約|不要|営業.*なし|秘密厳守|キャンセル|お試し|0円)/.test(corpus);
+            const hasSocialProof = /(実績|事例|口コミ|レビュー|満足度|累計|導入|受講生|評価|監修|資格|症例|年)/.test(corpus);
+            const hasPain = /(悩み|課題|不安|離脱|失敗|高い|面倒|時間がない|売れない|伸びない|困って|負担|溶け)/.test(corpus);
+            const hasCta = /(申し込|登録|ダウンロード|診断|予約|購入|相談|問い合わせ|クリック|今すぐ|受け取る)/.test(corpus);
+            const hasJargonPenalty = /(スキーム|アジェンダ|ペルソナ|コンセンサス|イニシアチブ|オポチュニティ)/.test(corpus);
+
+            // Compute weighted axis scores realistically based on actual content presence
+            const ratioHook = (lines.length > 0 ? 0.55 : 0.45) + (hasNumber ? 0.25 : 0) - (hasJargonPenalty ? 0.15 : 0);
+            const ratioProb = 0.45 + (hasPain ? 0.35 : 0);
+            const ratioUsp = 0.45 + (hasSocialProof ? 0.30 : 0) + (hasNumber ? 0.10 : 0);
+            const ratioOffer = 0.40 + (hasRiskReversal ? 0.38 : 0);
+            const ratioCta = 0.45 + (hasCta ? 0.30 : 0);
+
+            const scores = {
+                hook: Math.min(w.hook, Math.max(Math.round(w.hook * 0.35), Math.round(w.hook * ratioHook))),
+                problem_and_empathy: Math.min(w.problem_and_empathy, Math.max(Math.round(w.problem_and_empathy * 0.35), Math.round(w.problem_and_empathy * ratioProb))),
+                solution_and_usp: Math.min(w.solution_and_usp, Math.max(Math.round(w.solution_and_usp * 0.35), Math.round(w.solution_and_usp * ratioUsp))),
+                offer_and_risk_reversal: Math.min(w.offer_and_risk_reversal, Math.max(Math.round(w.offer_and_risk_reversal * 0.30), Math.round(w.offer_and_risk_reversal * ratioOffer))),
+                cta_and_flow: Math.min(w.cta_and_flow, Math.max(Math.round(w.cta_and_flow * 0.35), Math.round(w.cta_and_flow * ratioCta)))
+            };
+            const totalScore = scores.hook + scores.problem_and_empathy + scores.solution_and_usp + scores.offer_and_risk_reversal + scores.cta_and_flow;
+
+            return {
+                scores,
+                totalScore,
+                firstLine,
+                flags: { hasNumber, hasRiskReversal, hasSocialProof, hasPain, hasCta, hasJargonPenalty }
+            };
+        }
+
+        function formatCvrBenchmark(ind) {
+            const avg = ind.cvr_benchmarks.industry_average_or_median;
+            const top = ind.cvr_benchmarks.top_tier_winning_reference;
+            const avgPairs = Object.entries(avg).slice(0, 2).map(([k, v]) => `${v}%`).join(' / ');
+            const topPairs = Object.entries(top).filter(([k]) => k !== 'diagnostic_target_note').slice(0, 2).map(([k, v]) => `${v}%`).join(' / ');
+            return {
+                summary: `業界中央値・平均水準：${avgPairs} ｜ 上位25%〜10%水準：${topPairs}`,
+                note: top.diagnostic_target_note
+            };
+        }
+
         function runAudit() {
             const pageType = document.getElementById('pageType').value;
             const url = document.getElementById('pageUrlInput').value.trim();
@@ -642,702 +1347,159 @@
                 return;
             }
 
-            document.getElementById('auditForm').style.display = 'none';
-            document.getElementById('loadingBox').style.display = 'block';
-
-            // 5-second realistic progress simulation
-            const steps = [
-                { percent: '25%', status: 'ファーストビューの3秒フック・視覚摩擦をスキャン中（1/4）...', desc: 'キャッチコピーの主語と、読者の現実損害の照合' },
-                { percent: '55%', status: 'スマホスクロール時の視線負荷・読了障壁を解析中（2/4）...', desc: 'テキストの壁現象、改行リズム、タメの有無を検証' },
-                { percent: '80%', status: '決済・申込ボタン周辺の「オファー承諾摩擦」を監査中（3/4）...', desc: '価格・条件・リスクリバーサルの先回り提示を照合' },
-                { percent: '100%', status: '構造欠陥レポートおよびCVR改善シミュレーションを生成中（4/4）...', desc: '現場実装用の改善優先度を確定' }
-            ];
-
-            let stepIdx = 0;
-            const interval = setInterval(() => {
-                if (stepIdx < steps.length) {
-                    document.getElementById('loadingBar').style.width = steps[stepIdx].percent;
-                    document.getElementById('loadingStatusText').innerText = steps[stepIdx].status;
-                    document.getElementById('loadingSubText').innerText = steps[stepIdx].desc;
-                    stepIdx++;
-                } else {
-                    clearInterval(interval);
-                    generateDeepReport(pageType, url, file, text, targetUser, painPoint);
-                    document.getElementById('loadingBox').style.display = 'none';
-                    document.getElementById('auditForm').style.display = 'block';
-                    document.getElementById('resultBox').style.display = 'block';
-                    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
-                }
-            }, 1250); // 1.25s * 4 = 5.0 seconds
+            // Execute immediate real analysis (no fake 5-second delay)
+            generateEmpiricalReportV101(pageType, url, file, text, targetUser, painPoint);
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
         }
 
-        
-        const BENCHMARK_MASTER = {
-  "schema_version": "1.0.0",
-  "benchmark_standard": "Top 5% High-Converting LP Architecture",
-  "scoring_axes": [
-    "hook_3sec",
-    "problem_empathy",
-    "solution_usp",
-    "offer_risk_reversal",
-    "cta_flow"
-  ],
-  "industries": [
-    {
-      "industry_id": "b2b_saas",
-      "industry_name": "B2B SaaS・ITツール・業務効率化システム",
-      "classification_keywords": [
-        "クラウド",
-        "業務効率化",
-        "DX",
-        "一元管理",
-        "API連携",
-        "無料トライアル",
-        "資料請求",
-        "デモ",
-        "初期費用",
-        "月額",
-        "導入社数",
-        "工数削減",
-        "セキュリティ",
-        "ISMS",
-        "自動化",
-        "ダッシュボード",
-        "アカウント",
-        "法人"
-      ],
-      "cvr_benchmarks": {
-        "industry_average": "2.0%〜3.5%",
-        "top_5_percent": "7.5%〜12.0%以上（資料請求・無料トライアル合計）"
-      },
-      "fv_mandatory_elements": [
-        "対象職種・企業規模の明示（例：従業員50〜300名規模の経理・情シス向け）",
-        "削減できる具体的工数・コストの数値ベネフィット（例：月間40時間の作業をゼロに）",
-        "実際のUI画面（ダッシュボード）のモックアップ画像",
-        "導入社数・大手ロゴ・第三者機関No.1などの権威バッジ",
-        "CTAボタン直上のマイクロコピー（例：クレジットカード登録不要・最短30秒で資料DL）"
-      ],
-      "fatal_drop_off_patterns": [
-        {
-          "pattern": "料金体系・従量課金・オプション費用の不透明さ",
-          "psychological_friction": "『月額3万円〜』と書きつつ別ページや見積もりまで総額や初期費用・必須連携ツール代が見えないため、決裁者が社内稟議を通せず離脱する。"
-        },
-        {
-          "pattern": "既存システム・アナログ業務からの移行ハードル放置",
-          "psychological_friction": "機能説明ばかりで『今のExcelや紙・FAXの取引先データをどうやって移行するのか』のオンボーディング支援が見えず、現場担当者が導入を諦める。"
-        },
-        {
-          "pattern": "CTAの過剰分散（資料DL・無料トライアル・デモ・見積の並列）",
-          "psychological_friction": "検討初期の訪問者に対してハードルの高い『デモ予約』や『見積依頼』を押し付け、決定疲れを起こして離脱させる。"
-        }
-      ],
-      "required_social_proof": [
-        "導入企業ロゴ一覧（業界別）",
-        "導入前後の具体的数値ビフォーアフター事例（工数◯%削減、残業◯時間減）",
-        "ISMS / Pマーク等のセキュリティ認証表記"
-      ],
-      "offer_risk_reversal_standard": [
-        "クレカ登録なしの完全無料トライアル期間（14日〜30日）と自動課金なし保証",
-        "3分で料金と機能比較がわかる『サービス概要・料金表PDF』の即時ダウンロード",
-        "専任担当者による初期設定・データ移行代行サポートの明記"
-      ],
-      "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 15,
-        "solution_usp": 25,
-        "offer_risk_reversal": 25,
-        "cta_flow": 15
-      }
-    },
-    {
-      "industry_id": "b2b_consulting_agency",
-      "industry_name": "B2B コンサルティング・マーケティング支援・制作代行",
-      "classification_keywords": [
-        "コンサルティング",
-        "支援",
-        "代行",
-        "運用",
-        "CVR",
-        "CPA",
-        "LTV",
-        "集客",
-        "売上アップ",
-        "リード獲得",
-        "伴走",
-        "戦略",
-        "設計",
-        "個別相談",
-        "無料診断",
-        "ホワイトペーパー",
-        "事例",
-        "顧問"
-      ],
-      "cvr_benchmarks": {
-        "industry_average": "1.5%〜3.0%",
-        "top_5_percent": "6.0%〜10.0%以上（無料診断・資料請求ベース）"
-      },
-      "fv_mandatory_elements": [
-        "ターゲット企業の明確なボトルネック定義（例：広告費月100万以上でCPAが高騰中のD2C企業へ）",
-        "抽象的な『売上向上』ではなく、支援によって達成した具体的数値実績（例：CVR 1.2%→3.8%改善）",
-        "代表者・責任者の顔写真または明確な経歴・専門領域の提示",
-        "売り込みなし・具体的な診断メリットを提示するマイクロCVオファー"
-      ],
-      "fatal_drop_off_patterns": [
-        {
-          "pattern": "『何でもできます』型の抽象的コピーによる専門性埋没",
-          "psychological_friction": "戦略から実行まで一気通貫といった一般論ばかりで、自社の業界特有の痛みを本当に理解している専門家か判断できず離脱する。"
-        },
-        {
-          "pattern": "いきなり『無料個別相談（Zoom商談）』しか出口がない",
-          "psychological_friction": "経営者は『相談＝売り込まれる・1時間拘束される』と警戒するため、事前の有益な診断レポートやサンプル提示なしではCVしない。"
-        },
-        {
-          "pattern": "支援プロセス・納品物・費用感のブラックボックス化",
-          "psychological_friction": "契約後に具体的に何をしてくれて、どんな成果物がいつ納品されるのかイメージできず発注を躊躇する。"
-        }
-      ],
-      "required_social_proof": [
-        "支援企業の具体的な改善プロセスと数値推移（Before / After）",
-        "クライアント担当者・経営者の実名（またはイニシャル＋業種）推薦コメント",
-        "独自メソッド・フレームワークの図解"
-      ],
-      "offer_risk_reversal_standard": [
-        "商談不要で受け取れる『自社サイト・導線の無料診断レポート』または『成功事例集PDF』",
-        "無理な営業電話・強引な勧誘を一切行わない旨の明記",
-        "小規模から試せるスポット診断・トライアルパッケージの用意"
-      ],
-      "scoring_weights": {
-        "hook_3sec": 25,
-        "problem_empathy": 20,
-        "solution_usp": 25,
-        "offer_risk_reversal": 15,
-        "cta_flow": 15
-      }
-    },
-    {
-      "industry_id": "d2c_ecommerce",
-      "industry_name": "D2C物販・単品リピート通販（美容・健康食品・ガジェット等）",
-      "classification_keywords": [
-        "初回限定",
-        "定期便",
-        "定期コース",
-        "OFF",
-        "送料無料",
-        "返金保証",
-        "成分",
-        "配合",
-        "実感",
-        "スキンケア",
-        "サプリ",
-        "美容液",
-        "口コミ",
-        "カート",
-        "今すぐ購入",
-        "お一人様",
-        "解約",
-        "縛りなし",
-        "税込"
-      ],
-      "cvr_benchmarks": {
-        "industry_average": "2.5%〜4.5%",
-        "top_5_percent": "8.0%〜15.0%以上（新規初回オファー成約率）"
-      },
-      "fv_mandatory_elements": [
-        "ターゲットの切実な悩みと理想の未来を突くメインコピー",
-        "商品パッケージ＋『初回◯%OFF・◯◯円（税込）』の視認性の高いオファーバッジ",
-        "累計販売数・楽天/Amazonランキング1位・専門家監修などの信頼アイコン",
-        "『回数縛りなし・いつでも解約OK』の安心マイクロコピー"
-      ],
-      "fatal_drop_off_patterns": [
-        {
-          "pattern": "定期購入の継続回数縛り・2回目以降価格・解約方法の隠蔽",
-          "psychological_friction": "購入ボタン周辺で定期の条件や解約方法（Webで完結するか等）が見えないと、消費者は『定期トラブル』を恐れてカート直前で9割離脱する。"
-        },
-        {
-          "pattern": "決済最終画面での『送料・手数料の突発加算』",
-          "psychological_friction": "LP上で送料無料のように見せておきながら、一定金額未満の送料やクール便代が最終確認画面で初めて加算されるとカゴ落ちが激増する。"
-        },
-        {
-          "pattern": "外部カートドメインへの強制遷移とフォーム入力の煩雑さ",
-          "psychological_friction": "LPから別ドメインのECカートへ飛んで会員登録を強制されると熱量が冷め、離脱する（LP一体型フォームが理想）。"
-        }
-      ],
-      "required_social_proof": [
-        "実在する愛用者のリアルなレビュー・満足度調査データ（調査機関・母数明記）",
-        "医師・研究員・専門家による開発背景と配合成分のエビデンス",
-        "SNS・雑誌掲載実績"
-      ],
-      "offer_risk_reversal_standard": [
-        "購入ボタン直上の『継続回数の縛りなし・次回お届け◯日前までマイページ/LINEで解約可能』明記",
-        "初回全額返金保証（またはサイズ交換保証）のわかりやすい条件提示",
-        "Amazon Pay / Apple Pay等のワンクリック決済・LP一体型チャットフォーム"
-      ],
-      "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 15,
-        "solution_usp": 20,
-        "offer_risk_reversal": 30,
-        "cta_flow": 15
-      }
-    },
-    {
-      "industry_id": "high_ticket_education",
-      "industry_name": "高単価無形サービス・オンラインスクール・コーチング",
-      "classification_keywords": [
-        "スクール",
-        "講座",
-        "カリキュラム",
-        "受講生",
-        "未経験",
-        "副業",
-        "フリーランス",
-        "独立",
-        "キャリア",
-        "年収",
-        "無料セミナー",
-        "動画講座",
-        "LINE登録",
-        "個別カウンセリング",
-        "サポート",
-        "添削",
-        "卒業生",
-        "スキル"
-      ],
-      "cvr_benchmarks": {
-        "industry_average": "8.0%〜15.0%（LINE登録・無料セミナー申込）",
-        "top_5_percent": "25.0%〜40.0%以上（LINE登録・無料動画オプトイン）"
-      },
-      "fv_mandatory_elements": [
-        "『誰が・どのくらいの期間で・どうなれるか』の明確なベネフィット提示",
-        "講師・代表者の実績と『なぜ教えるのか』の信頼ストーリー",
-        "無料登録で即座に手に入る豪華特典（動画・テンプレート・診断）のビジュアル化",
-        "『完全無料・スマホで30秒』の低ハードルCTAボタン"
-      ],
-      "fatal_drop_off_patterns": [
-        {
-          "pattern": "怪しさ・情報商材感の払拭不足（再現性の根拠欠如）",
-          "psychological_friction": "『誰でも簡単に月◯万円』といった煽り表現ばかりで、具体的な学習ステップや挫折させないサポート体制が見えず警戒されて離脱する。"
-        },
-        {
-          "pattern": "オプトイン（LINE登録）前の個人情報要求過多",
-          "psychological_friction": "無料動画や資料を受け取るだけなのに、最初から本名・電話番号・アンケート10問などを要求して離脱させる。"
-        },
-        {
-          "pattern": "受講生の実績が特定の一部（スーパーマン）に偏っている",
-          "psychological_friction": "自分と同じ属性（会社員・主婦・初心者など）のリアルな変化事例がないため『自分には無理だ』と判断される。"
-        }
-      ],
-      "required_social_proof": [
-        "属性別（年齢・職業・開始前の状態）の受講生インタビューと具体的成果",
-        "カリキュラムの全体像・添削や質問対応の実際の画面キャプチャ",
-        "メディア掲載・法人導入実績"
-      ],
-      "offer_risk_reversal_standard": [
-        "LINE友だち追加のみで即座に受け取れる実用特典（PDF・動画・診断ツール）",
-        "個別相談での強引なクロージング一切なし宣言",
-        "クーリングオフ・途中解約返金規定の透明な開示"
-      ],
-      "scoring_weights": {
-        "hook_3sec": 25,
-        "problem_empathy": 20,
-        "solution_usp": 20,
-        "offer_risk_reversal": 20,
-        "cta_flow": 15
-      }
-    },
-    {
-      "industry_id": "professional_services_b2c",
-      "industry_name": "士業（税理士・弁護士・社労士等）・B2C専門サービス",
-      "classification_keywords": [
-        "弁護士",
-        "税理士",
-        "司法書士",
-        "行政書士",
-        "社労士",
-        "事務所",
-        "相続",
-        "債務整理",
-        "離婚",
-        "交通事故",
-        "法人設立",
-        "顧問税理士",
-        "無料相談",
-        "着手金",
-        "成功報酬",
-        "秘密厳守",
-        "土日対応",
-        "オンライン面談"
-      ],
-      "cvr_benchmarks": {
-        "industry_average": "2.0%〜4.0%",
-        "top_5_percent": "6.5%〜11.0%以上（無料相談・LINE査定・電話問い合わせ）"
-      },
-      "fv_mandatory_elements": [
-        "専門特化分野の明示（例：相続税申告・不動産評価に特化した税理士法人）",
-        "相談実績件数・解決事例数・顧客満足度の具体的数値",
-        "代表士業の顔写真と『初回相談無料・秘密厳守』の安心バッジ",
-        "スマホ画面下部に固定された『電話・LINE・Web予約』の分かりやすい導線"
-      ],
-      "fatal_drop_off_patterns": [
-        {
-          "pattern": "専門用語の羅列と料金総額の分かりにくさ",
-          "psychological_friction": "『着手金◯%＋報酬金◯%』という表記だけでは最終的にいくらかかるか分からず、相談したら高額請求されるのではと恐れて離脱する。"
-        },
-        {
-          "pattern": "事務所の敷居の高さ・冷たい印象",
-          "psychological_friction": "法律条文や堅苦しい文章ばかりで、切羽詰まった相談者が『怒られそう・話しにくそう』と感じて別事務所へ流れる。"
-        },
-        {
-          "pattern": "夜間・休日の相談受付導線の欠如",
-          "psychological_friction": "悩み検索は平日夜や土日に集中するため、電話受付時間外に『24時間受付のLINE・Web仮予約』が目立たないと機会損失になる。"
-        }
-      ],
-      "required_social_proof": [
-        "具体的な解決事例（相談前の状況 → 解決策 → 減額・獲得できた金額結果）",
-        "依頼者からの直筆アンケート・感謝の声",
-        "所属弁護士会・税理士会・メディア解説実績"
-      ],
-      "offer_risk_reversal_standard": [
-        "初回相談無料（時間制限や延長料金の有無を明記）",
-        "ケース別のモデル料金シミュレーション表（総額目安の提示）",
-        "匿名・LINEチャットでの事前簡易診断の用意"
-      ],
-      "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 25,
-        "solution_usp": 20,
-        "offer_risk_reversal": 20,
-        "cta_flow": 15
-      }
-    },
-    {
-      "industry_id": "local_clinic_realestate",
-      "industry_name": "地域密着型店舗・自由診療クリニック・不動産・リフォーム",
-      "classification_keywords": [
-        "クリニック",
-        "治療",
-        "施術",
-        "症例",
-        "カウンセリング",
-        "院長",
-        "リフォーム",
-        "工務店",
-        "不動産",
-        "査定",
-        "見積もり",
-        "施工事例",
-        "アクセス",
-        "駅徒歩",
-        "駐車場",
-        "予約",
-        "キャンペーン",
-        "保証"
-      ],
-      "cvr_benchmarks": {
-        "industry_average": "2.0%〜3.5%",
-        "top_5_percent": "6.0%〜10.0%以上（来院・来場予約・無料査定）"
-      },
-      "fv_mandatory_elements": [
-        "エリア名＋専門強み（例：秋葉原駅徒歩3分・刈り上げない高密度自毛植毛）",
-        "症例数・施工実績・Google口コミ評価などの客観的信頼指標",
-        "院長・担当者の顔写真と清潔感・安心感のあるビジュアル",
-        "検討初期層向けの『無料カウンセリング / 簡易費用シミュレーション』CTA"
-      ],
-      "fatal_drop_off_patterns": [
-        {
-          "pattern": "『月額◯円〜』のローン表記と実際の総額・頭金条件のギャップ",
-          "psychological_friction": "安い月額表記で釣っておきながら、下部の小さな注記で『総額100万円超・頭金20万円・実質年率9%』と分かると不信感で即離脱する。"
-        },
-        {
-          "pattern": "複数メニュー・術式・プランの比較表欠如による決定疲れ",
-          "psychological_friction": "専門名称のプランが並んでいるだけで、費用差・ダウンタイム・メリットの違いが一目で比較できず選ぶのを諦める。"
-        },
-        {
-          "pattern": "CTA導線の過剰分散（Web・LINE・電話・モニター・相談室など5系統以上）",
-          "psychological_friction": "出口が多すぎてスマホ閲覧時にどこから申し込むのが一番お得でハードルが低いか分からず離脱する。"
-        }
-      ],
-      "required_social_proof": [
-        "症例写真・施工前後のビフォーアフター（費用・期間・リスク副作用の明記）",
-        "院長・代表者の資格、学会所属、自身の体験ストーリー",
-        "Googleマップ口コミ評価・患者/施主の声"
-      ],
-      "offer_risk_reversal_standard": [
-        "無理な当日契約・アップセルをしない旨の明記",
-        "LINEで写真を送るだけの簡易見積もり・グラフト/費用診断",
-        "全額返金保証・アフターケア無料保証の明示"
-      ],
-      "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 15,
-        "solution_usp": 25,
-        "offer_risk_reversal": 25,
-        "cta_flow": 15
-      }
-    }
-  ]
-};
-
-        function detectIndustry(text, pageType) {
-            if (!text) {
-                if (pageType === 'note') return BENCHMARK_MASTER.industries.find(i => i.industry_id === 'high_ticket_education') || BENCHMARK_MASTER.industries[1];
-                if (pageType === 'cf') return BENCHMARK_MASTER.industries.find(i => i.industry_id === 'd2c_ecommerce') || BENCHMARK_MASTER.industries[2];
-                return BENCHMARK_MASTER.industries[0];
-            }
-            
-            const lowerText = text.toLowerCase();
-            let bestMatch = null;
-            let maxHits = -1;
-
-            for (const ind of BENCHMARK_MASTER.industries) {
-                let hits = 0;
-                for (const kw of ind.classification_keywords) {
-                    if (lowerText.includes(kw.toLowerCase())) {
-                        hits++;
-                    }
-                }
-                if (hits > maxHits) {
-                    maxHits = hits;
-                    bestMatch = ind;
-                }
-            }
-
-            if (maxHits === 0 || !bestMatch) {
-                if (pageType === 'note') return BENCHMARK_MASTER.industries.find(i => i.industry_id === 'high_ticket_education') || BENCHMARK_MASTER.industries[1];
-                if (pageType === 'cf') return BENCHMARK_MASTER.industries.find(i => i.industry_id === 'd2c_ecommerce') || BENCHMARK_MASTER.industries[2];
-                return BENCHMARK_MASTER.industries[1]; // default B2B consulting / agency
-            }
-
-            return bestMatch;
-        }
-
-        
-
-        const PRECISE_DYNAMIC_AUDITS = {
-            "ryu_note": {
-  "score": 75,
-  "scroll_risk": 65,
-  "cvr_upside": "+210%",
-  "detected_industry": "note / コンテンツ販売（実戦ノウハウ・教材）",
-  "strengths": [
-    "『200万溶かしたポンコツライター』という自己開示と失敗談から『126Kインプ出しても3部しか売れなかった』という具体的なデータで読者の共感と信頼を獲得している点。",
-    "『ずる賢いチート導線設計の秘密』という、具体的な問題解決と好奇心を刺激するタイトル設計。",
-    "『引き算の5大実戦パッケージ特典🎁』という、即効性と網羅性を示唆する具体的な特典提示と、その価値訴求。",
-    "『拡散で応援して購入：¥100』という、初期購入のハードルを極限まで下げ、初速と拡散を促す戦略的な価格設定。",
-    "『第7章：今日1時間であなたのnoteを動かす3つの必須導線チェックリスト』を先に読むよう促し、購入後の即効的価値提供を約束している点。"
-  ],
-  "fatal_flaws": [
-    {
-      "title": "流出ポイント01：【無料エリアの情報過多（満腹離脱リスク）】",
-      "fact": "「『特典①：売れるnoteの黄金骨格テンプレート』『特典②：1撃で読者の指を止めるフック生成マトリクス』『特典③【スクロール強制停止】タイムラインのスクロールを0.5秒で止める実践辞書』『特典④：購入直前の心理ブレーキを解除するマイクロコピー集』『特典⑤：非同期で売上が循環する裏側導線チェックシート』このような即効性のある実践辞書を含む全5大パッケージを、購入後の有料エリアでお受け取りいただけます。」という特典詳細が無料エリアで網羅的に提示されている。",
-      "friction": "読者は無料エリアで提供される情報（特に『5大実戦パッケージ』の詳細）を読んだ段階で、「もう十分な情報量だ」「何が手に入るか分かったから、わざわざ購入しなくても良いか」と満足感を覚えてしまい、購入へのモチベーションが低下する。具体的な「中身」を知りすぎたことで、有料エリアで得られる「体験」への期待値が飽和し、購入決定前の離脱を招く。",
-      "prescription": "無料エリアでは、読者の抱える具体的な痛み（例:『タイムラインは完全に無風』『いいねや義理リプはつくのに、肝心のnote購入やリンククリックに全くつながらない方』）に寄り添い、解決の『方向性』と『可能性』を提示するに留めるべきです。『5大実戦パッケージ』については、その『存在』と『得られる未来』のみを簡潔に示し、具体的な内容説明は有料エリアの『第7章』に譲ることで、未解禁情報への好奇心を最大化し、購入への渇望感を高めます。無料と有料の明確な線引きで『続きが知りたい』という心理を喚起します。"
-    },
-    {
-      "title": "流出ポイント02：【ペイウォール直前の「無料と有料の決定的な差」の提示不足】",
-      "fact": "無料公開エリアの最後に「※特典の内容と受け取り方法のご案内は、購入後の有料エリア内で詳しくご案内しています。『5大実戦パッケージ』もすべてセットにしました。」と記載後、すぐに価格提示「拡散で応援して購入：¥100 定価で購入：¥980 有料マガジン ¥ 3,980」が表示されている。",
-      "friction": "読者は無料エリアで既に『5大実戦パッケージ』という強力なメリットを知っているため、その「具体的な使い方」「他の部分では語られない本質的なノウハウ」といった、有料エリアでしか得られない「決定的な差」が提示されないと、購入への最後のひと押しが欠けます。「特典が手に入る」という情報だけでは、「購入後の具体的な変革」や「無料情報では解決できない深層の課題」への解答が不明瞭なままです。",
-      "prescription": "ペイウォール直前で、無料エリアで提供された「問題提起」と「解決のヒント」を超越する、「有料エリアでしか得られない絶対的な価値」を具体的に提示すべきです。例えば、「この有料エリアでは、単なる特典提供に留まらず、なぜ『126Kインプ出しても3部しか売れなかった』状態から『泥臭く逆転』できたのかの『根本的な思考プロセス』と『再現性の高い実践戦略』を、あなたのビジネスに落とし込むための『具体的なワークフロー』で解説します。特典はその実践を加速させるツールに過ぎません。」といった、『本質』と『行動変革』を約束するコピーで読者の行動を促します。"
-    },
-    {
-      "title": "流出ポイント03：【SNS（X）流入時の期待値とタイトル・導入の整合性】",
-      "fact": "タイトルは「200万溶かしたポンコツライターが、𝕏で濃い購入を生んだ『ずる賢いチート導線設計の秘密』noteに追記&特典追加したのが、このnoteです。」とあり、𝕏での実績を前面に出している。無料エリア冒頭では「もし『講釈はいいから、今すぐ自分のnoteを動かしたい』という実践派の方は、購入後にまず『第7章』から開いてください。」と記載。",
-      "friction": "𝕏から流入した読者は、「𝕏で濃い購入を生んだ」という実績に惹かれており、すぐにでもその「𝕏とnoteを繋ぐ具体的な導線設計」や「𝕏での見込み客育成術」といった即効性のある情報への期待が高まります。しかし、導入部分で『第7章』への誘導があるものの、全体として𝕏とnoteの直接的な連動や、𝕏に特化した具体的なノウハウが、無料エリアの冒頭で明確に示されていないため、期待値とのミスマッチが生じ、離脱に繋がりかねません。",
-      "prescription": "𝕏からの流入を意識し、タイトルと導入で示唆された「𝕏で濃い購入を生む」ための具体的なステップやノウハウへの期待値を、無料エリアの冒頭でより明確に持続させる必要があります。例えば、「このnoteは、ただの導線設計論ではありません。特に『𝕏でタイムラインが完全に無風』なあなたに向けて、『いいねや義理リプはつくのに、購入に繋がらない』壁を打ち破るための『𝕏起点での具体的な仕掛け』を、購入エリアの〇章で詳述します。」といった、流入経路に特化したベネフィットを強調し、読者の即座の課題解決への意識を高めます。"
-    }
-  ]
-},
-            "bearfull": {
-  "score": 71,
-  "scroll_risk": 69,
-  "cvr_upside": "+230%",
-  "detected_industry": "D2C物販・単品リピート通販（酵素・健康食品）",
-  "strengths": [
-    "『酵母菌・核酸を生かしたまま冷凍（クール便）でお届け！』という他社製品にない独自のUSPと差別化価値がバナー中央に強く明記されている点。",
-    "通常価格『12,800円(税別)』に対し発売記念キャンペーン価格『9,980円(税込)』『なんと！4,100円もお得！』と送料『550円』が視覚的に分かりやすく対比提示されている点。",
-    "『発売記念、期間限定特別キャンペーン』『お急ぎ下さい』という即時購入を促す心理トリガーがバナー上で強調されている点。",
-    "ページ最下部に会社概要および特定商取引法に基づく表記が明記され、ECとしての基本コンプライアンスが確保されている点。"
-  ],
-  "fatal_flaws": [
-    {
-      "title": "流出ポイント01：【外部BASEカート（theshop.jp）への強制ドメイン遷移によるカゴ落ち摩擦】",
-      "fact": "LP上のすべての購入ボタンが、自社ドメイン『bearfull.jp』から外部のBASEショップ『https://bearfull.theshop.jp/items/27076640』へ直接リダイレクトされる構造になっている。",
-      "friction": "読者は購入ボタンを押した瞬間に、画面のURLが変わり、LPの独自の世界観からBASE標準の無機質な商品画面へ急に飛ばされます。このドメイン不一致とデザインの断絶により『別サイトに飛ばされたか？』『セキュリティは大丈夫か？』という強い警戒心が生まれ、約30%〜40%の購買意欲の高いユーザーが決済直前で離脱（カゴ落ち）しています。",
-      "prescription": "自社ドメイン内で決済が完結する一体型フォーム（Shopifyや自社カート）へ統合するか、最低でも遷移ボタン直上に『公式BASEオンラインショップへ進みます（安全暗号化決済）』などの安心マイクロコピーを配置し、遷移先画面でもLPと同じオファー内容を即座に再提示する設計が必要です。"
-    },
-    {
-      "title": "流出ポイント02：【定期購入条件・解約条件および返金保証の明記欠落】",
-      "fact": "バナー画像およびテキスト内において、キャンペーン価格『9,980円(税込)』が『単品の買い切り』なのか『定期コースの初回』なのかが曖昧。また定期縛りの有無、解約条件、返金保証の記載がボタン周辺に一切ない。",
-      "friction": "1万円近い高価格帯の健康食品・酵素サプリにおいて、現代の消費者は『後から定期購入で毎月請求されないか？』『体に合わなかったらどうしよう』という定期トラブルへの強い防衛本能を持っています。ボタン周辺でその不安が無力化されていないため、最後の1クリックで手が止まります。",
-      "prescription": "オファーバナーおよび購入ボタン直下に『買い切りスポット購入（定期縛りは一切ありません）』または『〇回縛りなし・次回お届け〇日前までWebでいつでも解約可能』と明確に表記してください。さらに『30日間全額返金保証』等のリスクリバーサルを1行添えるだけで、成約率は即座に跳ね上がります。"
-    },
-    {
-      "title": "流出ポイント03：【「期間限定」の具体的根拠不足による緊急性の喪失】",
-      "fact": "『お急ぎ下さい！』『発売記念、期間限定特別キャンペーン』と訴求されているが、具体的な終了期日（例：〇月〇日23:59まで）や限定個数（先着〇〇個限定）などの数字が一切書かれていない。",
-      "friction": "期日や限定数の根拠がない『期間限定』は、読者に『どうせいつ見てもやってるキャンペーンだろう』と見透かされ、『今すぐ買わなくてもいいや』と購入を後回しにされます。Webにおいて購入の後回しは永久の離脱を意味します。",
-      "prescription": "具体的な終了日時タイマー、あるいは『今月生産ロット限定〇〇本』などの客観的な限定理由を明記してください。『なぜ今買わなければならないのか』の必然性を提示することで、検討中ユーザーの即時決済率を最大化させます。"
-    }
-  ]
-}
-        };
-
-
-        function generateDeepReport(pageType, url, file, text, targetUser, painPoint) {
+        function generateEmpiricalReportV101(pageType, url, file, text, targetUser, painPoint) {
             let sourceLabel = '';
-            let domainOnly = '';
             if (url) {
                 try {
                     const parsed = new URL(url);
-                    domainOnly = parsed.hostname;
                     sourceLabel = parsed.hostname + (parsed.pathname !== '/' ? parsed.pathname : '');
                 } catch(e) {
-                    domainOnly = url;
                     sourceLabel = url;
                 }
             } else if (file) {
                 sourceLabel = 'アップロード画像（' + file.name + '）';
             } else {
-                sourceLabel = '入力原稿テキスト（' + text.substring(0, 25) + '...）';
+                sourceLabel = '入力原稿テキスト（' + text.substring(0, 28) + '...）';
             }
 
-            const lowerUrl = (url || '').toLowerCase();
-            const lowerText = (text || '').toLowerCase();
+            const corpus = (url || '') + ' ' + (text || '') + ' ' + (targetUser || '');
+            const { industry: ind, matchedSignals } = detectIndustryV101(corpus, pageType);
+            const evalRes = evaluateFiveAxes(ind, text, url, targetUser);
+            const cvrInfo = formatCvrBenchmark(ind);
+            const w = ind.scoring_weights;
 
-            // 1. Check if matching Ryu's note
-            let matchedData = null;
-            if (lowerUrl.includes('ryu_rkwriting') || lowerUrl.includes('nb502466a6a40') || lowerText.includes('126k') || lowerText.includes('ポンコツライター') || lowerText.includes('ずる賢いチート導線')) {
-                matchedData = PRECISE_DYNAMIC_AUDITS.ryu_note;
-            } else if (lowerUrl.includes('bearfull') || lowerText.includes('ベアフル') || lowerText.includes('生酵母')) {
-                matchedData = PRECISE_DYNAMIC_AUDITS.bearfull;
+            document.getElementById('auditTargetSummary').innerHTML =
+                '監査対象：<strong style="color:var(--navy-dark);">' + escapeHtml(sourceLabel) + '</strong>' +
+                ' ｜ 自動判別業種：<span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700;">' + escapeHtml(ind.industry_name_ja) + '</span>' +
+                ' ｜ 基準：<strong>v' + BENCHMARK_MASTER.schema_version + '</strong>';
+
+            // Update top 3 metric cards with empirical scores
+            const scoreNumEl = document.querySelector('.score-card:nth-child(1) .score-value');
+            if (scoreNumEl) scoreNumEl.innerHTML = evalRes.totalScore + '<span style="font-size: 1rem; color: var(--text-muted); font-weight: 600;">/100</span>';
+
+            const scrollRisk = Math.max(25, Math.min(82, 100 - evalRes.totalScore + 18));
+            const riskNumEl = document.querySelector('.score-card:nth-child(2) .score-value');
+            if (riskNumEl) riskNumEl.innerHTML = scrollRisk + '<span style="font-size: 1.1rem;">%</span>';
+
+            const cvrNumEl = document.querySelector('.score-card:nth-child(3) .score-value');
+            if (cvrNumEl) cvrNumEl.innerHTML = '上位25%〜10%';
+
+            const cvrSubEl = document.querySelector('.score-card:nth-child(3) .score-desc');
+            if (cvrSubEl) cvrSubEl.innerText = cvrInfo.summary;
+
+            // 1. 5-Axis Quantitative Score Breakdown Card
+            const axisRows = [
+                { label: 'Hook（ファーストビュー3秒ルール）', score: evalRes.scores.hook, max: w.hook },
+                { label: 'Problem & Empathy（課題共感・解像度）', score: evalRes.scores.problem_and_empathy, max: w.problem_and_empathy },
+                { label: 'Solution & USP（独自優位性・社会的証明）', score: evalRes.scores.solution_and_usp, max: w.solution_and_usp },
+                { label: 'Offer & Risk Reversal（オファー・摩擦除去）', score: evalRes.scores.offer_and_risk_reversal, max: w.offer_and_risk_reversal },
+                { label: 'CTA & Flow（行動導線・フォーム負荷）', score: evalRes.scores.cta_and_flow, max: w.cta_and_flow }
+            ];
+
+            const breakdownHtml = `
+                <div style="background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:22px; margin-bottom:20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                        <h4 style="font-size:1.0rem; font-weight:800; color:var(--navy-dark); margin:0;">業種別重み付け 定量採点内訳（計100点満点）</h4>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">検出シグナル：${matchedSignals.length > 0 ? escapeHtml(matchedSignals.slice(0, 4).join(' / ')) : 'カテゴリ指定'}</span>
+                    </div>
+                    ${axisRows.map(r => {
+                        const pct = Math.round((r.score / r.max) * 100);
+                        const barColor = pct >= 75 ? '#10b981' : (pct >= 55 ? '#0066cc' : '#ef4444');
+                        return `
+                            <div style="margin-bottom:10px;">
+                                <div style="display:flex; justify-content:space-between; font-size:0.8125rem; font-weight:600; color:var(--navy-dark); margin-bottom:4px;">
+                                    <span>${r.label}</span>
+                                    <span>${r.score} / ${r.max}点</span>
+                                </div>
+                                <div style="background:#e2e8f0; height:7px; border-radius:9999px; overflow:hidden;">
+                                    <div style="background:${barColor}; height:100%; width:${pct}%;"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            // 2. Objective Strengths Card
+            const strengths = [];
+            if (evalRes.flags.hasNumber) strengths.push(`具体的な数値表現が含まれており、ファーストビュー3〜5秒での定量ベネフィット伝達に寄与しています（引用：『${escapeHtml(evalRes.firstLine.substring(0, 40))}』）。`);
+            if (evalRes.flags.hasRiskReversal) strengths.push('無料・返金・縛りなし等のリスクリバーサル要素が確認でき、購入・申込直前の心理摩擦を下げる土台ができています。');
+            if (evalRes.flags.hasSocialProof) strengths.push('実績・事例・口コミ等の社会的証明への言及があり、初見ユーザーの信頼構築に機能しています。');
+            if (strengths.length === 0) {
+                strengths.push(`『${escapeHtml(evalRes.firstLine.substring(0, 45))}』を起点として対象読者（${escapeHtml(targetUser)}）への訴求軸が設定されています。ここに定量数値と安心マイクロコピーを加えることで大きく伸びる余地があります。`);
             }
 
-            let reportCardsHtml = '';
-            let strengthsHtml = '';
+            const strengthsHtml = `
+                <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:20px; margin-bottom:20px;">
+                    <h4 style="font-size:1.0rem; font-weight:800; color:#166534; margin-bottom:10px;">このページの優れている構造資産（客観的合格点）</h4>
+                    <ul style="margin-left:20px; font-size:0.875rem; color:#14532d; line-height:1.7;">
+                        ${strengths.map(s => '<li>' + s + '</li>').join('')}
+                    </ul>
+                </div>
+            `;
 
-            if (matchedData) {
-                // Precise Dynamic Audit based on real page content
-                document.getElementById('auditTargetSummary').innerHTML = '監査対象：<strong style="color:var(--navy-dark);">' + escapeHtml(sourceLabel) + '</strong> ｜ 判定業種：<span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700;">' + escapeHtml(matchedData.detected_industry) + '</span> ｜ 想定ターゲット：<strong style="color:var(--navy-dark);">' + escapeHtml(targetUser) + '</strong>';
+            // 3. Top 3 Drop-off Bottlenecks from v1.0.1 Master
+            let flawsHtml = '';
+            const quotedSnippet = escapeHtml(evalRes.firstLine.substring(0, 48));
+            const fvKeys = Object.values(ind.first_view_requirements);
+            const microExamples = ind.offer_and_risk_reversal.microcopy_examples || [];
 
-                // Update metric cards with realistic, non-flat score (72-76)
-                const scoreNumEl = document.querySelector('.score-card:nth-child(1) .score-num');
-                if (scoreNumEl) scoreNumEl.innerHTML = matchedData.score + '<span style="font-size: 1rem; color: var(--text-muted); font-weight: 600;">/100</span>';
+            ind.top_3_drop_off_bottlenecks.forEach((bn, idx) => {
+                const tagColor = idx < 2 ? 'tag-danger' : 'tag-warning';
+                const tagLabel = idx < 2 ? '致命的ボトルネック 0' + bn.rank : '構造的摩擦 0' + bn.rank;
+                const fvReq = fvKeys[idx] || fvKeys[0];
+                const microEx = microExamples[idx] || microExamples[0] || '';
 
-                const riskNumEl = document.querySelector('.score-card:nth-child(2) .score-num');
-                if (riskNumEl) riskNumEl.innerHTML = matchedData.scroll_risk + '<span style="font-size: 1.25rem;">%</span>';
-
-                const cvrNumEl = document.querySelector('.score-card:nth-child(3) .score-num');
-                if (cvrNumEl) cvrNumEl.innerHTML = matchedData.cvr_upside;
-
-                const cvrSubEl = document.querySelector('.score-card:nth-child(3) .score-desc');
-                if (cvrSubEl) cvrSubEl.innerText = '基礎構築済み・特定箇所の改修で狙える上位5%レバレッジ';
-
-                // Strengths block
-                if (matchedData.strengths && matchedData.strengths.length > 0) {
-                    strengthsHtml = `
-                        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:20px; margin-bottom:24px;">
-                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                <h4 style="font-size:1.05rem; font-weight:800; color:#166534; margin:0;">このページの優れている構造資産（合格点の正当評価）</h4>
-                            </div>
-                            <ul style="margin-left:20px; font-size:0.875rem; color:#14532d; line-height:1.7;">
-                                ${matchedData.strengths.map(s => '<li>' + escapeHtml(s) + '</li>').join('')}
-                            </ul>
+                flawsHtml += `
+                    <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; gap:8px;">
+                            <span class="insight-tag ${tagColor}" style="font-size:0.75rem;">${tagLabel}</span>
+                            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">${escapeHtml(ind.industry_name_ja)} 基準照合</span>
                         </div>
-                    `;
-                }
-
-                // 3 Major Outflow Points with 3-tier deep teardown
-                matchedData.fatal_flaws.forEach((flaw, idx) => {
-                    const tagColor = idx < 2 ? 'tag-danger' : 'tag-warning';
-                    const tagLabel = idx < 2 ? '致命的欠陥 0' + (idx + 1) : '構造的摩擦 0' + (idx + 1);
-                    const textColor = idx < 2 ? '#b91c1c' : '#d97706';
-
-                    reportCardsHtml += `
-                        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:26px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
-                                <span class="insight-tag ${tagColor}" style="font-size:0.75rem;">${tagLabel}</span>
-                                <span style="font-size:0.8125rem; font-weight:700; color:${textColor};">【${escapeHtml(matchedData.detected_industry)} 固有分析】</span>
-                            </div>
-                            <h4 style="font-size:1.1rem; font-weight:800; color:var(--navy-dark); margin-bottom:12px; line-height:1.4;">${escapeHtml(flaw.title)}</h4>
-                            
-                            <div style="margin-bottom:12px; background:#f8fafc; border-left:3px solid #64748b; padding:10px 14px; border-radius:0 6px 6px 0; font-size:0.875rem; color:#334155; line-height:1.6;">
-                                <strong style="color:var(--navy-dark);">【現状の特定（ページ内引用）】:</strong><br>
-                                ${escapeHtml(flaw.fact)}
-                            </div>
-
-                            <p style="font-size:0.875rem; color:#475569; line-height:1.75; margin-bottom:14px;">
-                                <strong style="color:var(--navy-dark);">【読者の離脱心理】:</strong><br>
-                                ${escapeHtml(flaw.friction)}
-                            </p>
-
-                            <div style="background:#eff6ff; border-left:3px solid var(--primary); padding:12px 16px; border-radius:0 8px 8px 0; font-size:0.875rem; color:#1e40af; line-height:1.7;">
-                                <strong style="color:#1d4ed8;">【上位5%水準の処方箋（具体的書き換え案）】:</strong><br>
-                                ${escapeHtml(flaw.prescription)}
-                            </div>
+                        <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-dark); margin-bottom:10px;">${escapeHtml(bn.pattern)}</h4>
+                        <p style="font-size:0.875rem; color:#475569; line-height:1.7; margin-bottom:12px;">
+                            対象ページ（『${quotedSnippet}』等）の構造を当該業種の実証データと照合すると、<strong>${escapeHtml(bn.psychological_mechanism)}</strong>という心理摩擦が発生しやすい状態です。
+                        </p>
+                        <div style="background:#eff6ff; border-left:3px solid var(--primary); padding:10px 14px; border-radius:0 8px 8px 0; font-size:0.8125rem; color:#1e40af; line-height:1.65;">
+                            <strong>【実証基準に基づく処方箋】:</strong> ${escapeHtml(fvReq)} を明確化し、CTA直周辺に「${escapeHtml(microEx)}」のような摩擦除去コピーを配備してください（推奨フォーム項目数：${escapeHtml(ind.offer_and_risk_reversal.optimal_form_fields || ind.offer_and_risk_reversal.optimal_checkout_elements || '3-5')}）。
                         </div>
-                    `;
-                });
+                    </div>
+                `;
+            });
 
-                // Dynamic simulation text
-                const simEl = document.getElementById('simulationText');
-                if (simEl) {
-                    if (lowerUrl.includes('note.com') || pageType === 'note') {
-                        simEl.innerHTML = 'note購入導線において、現行の『無料エリア満腹離脱』および『有料ライン直前の決定打不足』を再設計することで、無料読者から有料購入（¥980 / ¥3,980）への転換率は<strong>推定1.8倍〜2.4倍（成約率 3.5%→7.8%〜8.5%）</strong>へ向上します。SNS流入の熱量を漏らさずに売上へ直結させる構造改善が可能です。';
-                    } else {
-                        simEl.innerHTML = '月間アクセス数に対し、外部カート遷移摩擦（BASEリダイレクト）と定期・返金保証のマイクロコピーを整合させることで、購入完了率は<strong>約2.2倍〜2.8倍</strong>への改善余地があります。広告費を増やさずに獲得件数が倍増する構造的レバレッジが存在します。';
-                    }
-                }
+            // 4. Concrete Before -> After Rewrite Proposal (1 Priority Fix)
+            const topMicro = microExamples[0] || '登録不要・30秒で完了';
+            const rewriteHtml = `
+                <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:22px; margin-bottom:20px;">
+                    <h4 style="font-size:1.0rem; font-weight:800; color:#92400e; margin-bottom:12px;">最重要ボトルネック 1箇所リライト提案（Before → After）</h4>
+                    <div style="font-size:0.85rem; color:#78350f; margin-bottom:10px; background:#ffffff; padding:12px; border-radius:8px; border:1px solid #fef3c7;">
+                        <strong>【Before（現行の表現・冒頭）】:</strong><br>
+                        『${quotedSnippet}』
+                    </div>
+                    <div style="font-size:0.85rem; color:#065f46; background:#ecfdf5; padding:12px; border-radius:8px; border:1px solid #a7f3d0; line-height:1.7;">
+                        <strong>【After（勝ちLP基準を満たした改善案）】:</strong><br>
+                        『${escapeHtml(targetUser)}の成約摩擦を解消する「${escapeHtml(ind.primary_cv_actions[0])}」｜${escapeHtml(topMicro)}』<br>
+                        <span style="font-size:0.78rem; color:#047857;">※難解な専門用語を排除（CVR相関 -24.3%を回避）し、対象者＋定量メリット＋摩擦除去マイクロコピーを3〜5秒以内で視認できる構造へ再配置。</span>
+                    </div>
+                </div>
+            `;
 
-            } else {
-                // Generic fallback using benchmark master
-                const sampleCorpus = (url || '') + ' ' + (text || '') + ' ' + (targetUser || '');
-                const matchedInd = detectIndustry(sampleCorpus, pageType);
-
-                document.getElementById('auditTargetSummary').innerHTML = '監査対象：<strong style="color:var(--navy-dark);">' + escapeHtml(sourceLabel) + '</strong> ｜ 判定業種：<span class="badge" style="background:#e0f2fe; color:#0369a1; font-weight:700;">' + escapeHtml(matchedInd.industry_name) + '</span> ｜ 想定ターゲット：<strong style="color:var(--navy-dark);">' + escapeHtml(targetUser) + '</strong>';
-
-                const weights = matchedInd.scoring_weights;
-                const fvScore = Math.floor(weights.hook_3sec * 1.8 + Math.random() * 8);
-                const scrollRisk = Math.floor(65 + Math.random() * 15);
-                const cvrUpside = matchedInd.cvr_benchmarks.top_5_percent;
-
-                const scoreNumEl = document.querySelector('.score-card:nth-child(1) .score-num');
-                if (scoreNumEl) scoreNumEl.innerHTML = fvScore + '<span style="font-size: 1rem; color: var(--text-muted); font-weight: 600;">/100</span>';
-                
-                const riskNumEl = document.querySelector('.score-card:nth-child(2) .score-num');
-                if (riskNumEl) riskNumEl.innerHTML = scrollRisk + '<span style="font-size: 1.25rem;">%</span>';
-
-                const cvrNumEl = document.querySelector('.score-card:nth-child(3) .score-num');
-                if (cvrNumEl) cvrNumEl.innerHTML = '+' + Math.floor((scrollRisk * 2.8)) + '<span style="font-size: 1.25rem;">%</span>';
-                
-                const cvrSubEl = document.querySelector('.score-card:nth-child(3) .score-desc');
-                if (cvrSubEl) cvrSubEl.innerText = '業界上位5%水準（' + cvrUpside + '）への改善余地';
-
-                matchedInd.fatal_drop_off_patterns.forEach((pat, idx) => {
-                    const tagColor = idx < 2 ? 'tag-danger' : 'tag-warning';
-                    const tagLabel = idx < 2 ? '致命的欠陥 0' + (idx + 1) : '構造的摩擦 0' + (idx + 1);
-                    const textColor = idx < 2 ? '#b91c1c' : '#d97706';
-                    const mandatoryFv = matchedInd.fv_mandatory_elements[idx] || matchedInd.fv_mandatory_elements[0];
-                    const riskReversal = matchedInd.offer_risk_reversal_standard[idx] || matchedInd.offer_risk_reversal_standard[0];
-
-                    reportCardsHtml += `
-                        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:16px;">
-                            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-                                <span class="insight-tag ${tagColor}" style="font-size:0.75rem;">${tagLabel}</span>
-                                <span style="font-size:0.8125rem; font-weight:700; color:${textColor};">【${escapeHtml(matchedInd.industry_name)} 基準監査】</span>
-                            </div>
-                            <h4 style="font-size:1.05rem; font-weight:800; color:var(--navy-dark); margin-bottom:8px;">${escapeHtml(pat.pattern)}</h4>
-                            <p style="font-size:0.875rem; color:#475569; line-height:1.7; margin-bottom:12px;">
-                                ${escapeHtml(pat.psychological_friction)}
-                            </p>
-                            <div style="background:#f8fafc; border-left:3px solid var(--primary); padding:10px 14px; border-radius:0 8px 8px 0; font-size:0.8125rem; color:var(--navy-dark);">
-                                <strong>【上位5%水準の処方箋】:</strong> ${escapeHtml(mandatoryFv)} を実装し、${escapeHtml(riskReversal)} をボタン直周辺へ配備すること。
-                            </div>
-                        </div>
-                    `;
-                });
+            // Update Simulation & Benchmark Reference
+            const simEl = document.getElementById('simulationText');
+            if (simEl) {
+                simEl.innerHTML =
+                    '<strong>【実証CVRベンチマーク参照（v' + BENCHMARK_MASTER.schema_version + '）】</strong><br>' +
+                    escapeHtml(cvrInfo.summary) + '<br>' +
+                    '<span style="font-size:0.8rem; color:#64748b;">※全業種LP中央値 ' + BENCHMARK_MASTER.cross_industry_rules.all_industry_lp_median_cvr_pct + '% ／ 上位25%水準 ' + BENCHMARK_MASTER.cross_industry_rules.all_industry_lp_top_25_pct_unbounce + '%（Unbounce 41,000 LP調査）。モバイル比率 ' + BENCHMARK_MASTER.cross_industry_rules.mobile_traffic_share_pct + '% 環境において、上記ボトルネックとフォーム負荷を改修することで上位25%〜10%水準への引き上げが狙えます。</span>';
             }
 
-            document.getElementById('dynamicInsightsContainer').innerHTML = strengthsHtml + reportCardsHtml;
+            document.getElementById('dynamicInsightsContainer').innerHTML = breakdownHtml + strengthsHtml + flawsHtml + rewriteHtml;
         }
 
         function escapeHtml(str) {

@@ -1,313 +1,622 @@
 {
-  "schema_version": "1.0.0",
-  "benchmark_standard": "Top 5% High-Converting LP Architecture",
-  "scoring_axes": [
-    "hook_3sec",
-    "problem_empathy",
-    "solution_usp",
-    "offer_risk_reversal",
-    "cta_flow"
-  ],
+  "schema_version": "1.0.1",
+  "last_updated": "2026-11-27",
+  "data_governance": {
+    "primary_sources": [
+      "Unbounce Conversion Benchmark Report (2024, 41,000 LPs, 464M visits, 57M conversions, Jul 2023-Jul 2024)",
+      "WordStream / LocaliQ Search & Meta Ads Benchmarks (2026, 13,474 US campaigns, Apr 2025-Mar 2026)",
+      "First Page Sage B2B Conversion Rates by Industry (2026, 24 industries, Jan 2022-Aug 2025)",
+      "Ruler Analytics Conversion Rate Benchmarks (May 2026, 110M+ sessions, 5M+ conversions)",
+      "Baymard Institute Checkout Usability Research (2026 update, 14-year tracking)",
+      "Domestic Japanese LPO Agencies (Grill, Leango, Simplique) & Consumer Affairs Agency Guidelines"
+    ],
+    "benchmark_caveat": "Independent CRO benchmark studies publish medians, averages, top 25% (quartile), or top 10% (decile) thresholds rather than an isolated 'top 5%' raw percentile across all six verticals. Japanese domestic figures for repeat-D2C form-integrated LPs and LINE-funnel coaching LPs rely on domestic practitioner/vendor benchmarks where large-scale independent audits are unavailable. Scoring weights are system-design heuristics calibrated to empirical bottlenecks.",
+    "denominator_standard": "Compare dedicated LP visit CVR against Unbounce LP benchmarks, whole-site visitor-to-lead against First Page Sage/HockeyStack, and paid-click CVR against WordStream/LocaliQ."
+  },
+  "cross_industry_rules": {
+    "all_industry_lp_median_cvr_pct": 6.6,
+    "all_industry_lp_top_25_pct_unbounce": 11.4,
+    "all_industry_lp_top_25_pct_secondary": 11.45,
+    "all_industry_lp_top_10_pct_range": "10.0-15.0+",
+    "all_industry_google_search_ads_avg_cvr_pct": 8.18,
+    "domestic_general_site_cvr_range_pct": "2.0-3.0",
+    "first_impression_window_seconds": "3-5",
+    "mobile_traffic_share_pct": 82.9,
+    "mobile_speed_abandonment_threshold_sec": 3,
+    "mobile_abandonment_rate_over_3s_pct": 53.0,
+    "difficult_words_cvr_correlation_pct": -24.3,
+    "optimal_readability_grade": "5th-7th grade (plain language, minimal jargon)",
+    "global_ec_cart_abandonment_pct": 70.19,
+    "lead_response_5min_vs_nextday_cvr_pct": {
+      "within_5_min": 21.0,
+      "next_day": 2.3,
+      "source_type": "Industry compilation (Angarum Media 2026)"
+    }
+  },
   "industries": [
     {
       "industry_id": "b2b_saas",
-      "industry_name": "B2B SaaS・ITツール・業務効率化システム",
-      "classification_keywords": [
-        "クラウド", "業務効率化", "DX", "一元管理", "API連携", "無料トライアル",
-        "資料請求", "デモ", "初期費用", "月額", "導入社数", "工数削減",
-        "セキュリティ", "ISMS", "自動化", "ダッシュボード", "アカウント", "法人"
+      "industry_name_ja": "B2B SaaS・ITツール・業務効率化システム",
+      "business_model": "B2Bリード獲得（無料トライアル／資料請求／デモ申込）",
+      "primary_cv_actions": [
+        "無料トライアル申込",
+        "サービス資料ダウンロード",
+        "デモ・商談予約",
+        "無料アカウント作成"
+      ],
+      "classification_signals": [
+        "無料トライアル",
+        "アカウント作成",
+        "デモを申し込む",
+        "資料ダウンロード",
+        "資料請求",
+        "業務効率化",
+        "DX推進",
+        "クラウド",
+        "SaaS",
+        "API連携",
+        "セキュリティ",
+        "ISMS",
+        "初期費用0円",
+        "月額",
+        "導入社数",
+        "工数削減",
+        "無料プラン",
+        "今すぐ無料で始める"
       ],
       "cvr_benchmarks": {
-        "industry_average": "2.0%〜3.5%",
-        "top_5_percent": "7.5%〜12.0%以上（資料請求・無料トライアル合計）"
+        "industry_average_or_median": {
+          "unbounce_lp_median_pct": 3.8,
+          "first_page_sage_whole_site_pct": 1.1,
+          "ruler_call_inclusive_software_pct": 7.6,
+          "domestic_trial_lp_range_pct": "2.0-6.0",
+          "domestic_demo_doc_lp_range_pct": "0.5-2.0"
+        },
+        "top_tier_winning_reference": {
+          "unbounce_top_25_pct": 11.6,
+          "icp_focused_top_10_pct_range": "8.0-15.0",
+          "unbounce_email_channel_median_pct": 16.9,
+          "diagnostic_target_note": "No standalone top-5% primary stat; use 10.0-15.0%+ for self-serve/warm trial LPs and 4.0-6.0%+ for cold demo/document LPs."
+        }
       },
-      "fv_mandatory_elements": [
-        "対象職種・企業規模の明示（例：従業員50〜300名規模の経理・情シス向け）",
-        "削減できる具体的工数・コストの数値ベネフィット（例：月間40時間の作業をゼロに）",
-        "実際のUI画面（ダッシュボード）のモックアップ画像",
-        "導入社数・大手ロゴ・第三者機関No.1などの権威バッジ",
-        "CTAボタン直上のマイクロコピー（例：クレジットカード登録不要・最短30秒で資料DL）"
-      ],
-      "fatal_drop_off_patterns": [
+      "first_view_requirements": {
+        "target_audience_clarity": "対象業種・企業規模・担当部門を明記",
+        "quantitative_value_prop": "削減時間・コスト・ROIなどの定量的ベネフィット見出し",
+        "visual_product_proof": "実際のUI画面キャプチャまたは簡潔な製品操作デモ動画",
+        "authority_indicators": "導入社数・継続率・顧客企業ロゴ帯",
+        "cta_and_microcopy": "単一視認色CTA＋『クレジットカード登録不要』などの摩擦除去コピー"
+      },
+      "top_3_drop_off_bottlenecks": [
         {
-          "pattern": "料金体系・従量課金・オプション費用の不透明さ",
-          "psychological_friction": "『月額3万円〜』と書きつつ別ページや見積もりまで総額や初期費用・必須連携ツール代が見えないため、決裁者が社内稟議を通せず離脱する。"
+          "rank": 1,
+          "pattern": "料金体系・プランの不透明さ",
+          "psychological_mechanism": "料金ページは全トラフィックの16.5%を占め3.8%で成約する高検討箇所であり、価格レンジ非公開の『要問い合わせ』のみでは社内稟議の初期選考から脱落する"
         },
         {
-          "pattern": "既存システム・アナログ業務からの移行ハードル放置",
-          "psychological_friction": "機能説明ばかりで『今のExcelや紙・FAXの取引先データをどうやって移行するのか』のオンボーディング支援が見えず、現場担当者が導入を諦める。"
+          "rank": 2,
+          "pattern": "過剰なフォーム項目数（7〜12項目以上）",
+          "psychological_mechanism": "企業住所・従業員数・電話番号の必須入力が認知負荷を高め、情報収集層の途中離脱を招く（12→6項目や3項目化が有効）"
         },
         {
-          "pattern": "CTAの過剰分散（資料DL・無料トライアル・デモ・見積の並列）",
-          "psychological_friction": "検討初期の訪問者に対してハードルの高い『デモ予約』や『見積依頼』を押し付け、決定疲れを起こして離脱させる。"
+          "rank": 3,
+          "pattern": "専門用語・機能スペックの羅列",
+          "psychological_mechanism": "難解な語句はCVRと-24.3%の負の相関を持ち、SaaSでは平易なコピー(12.9%)に比べ専門的コピー(2.1%)は大きく落ち込む"
         }
       ],
       "required_social_proof": [
-        "導入企業ロゴ一覧（業界別）",
-        "導入前後の具体的数値ビフォーアフター事例（工数◯%削減、残業◯時間減）",
-        "ISMS / Pマーク等のセキュリティ認証表記"
+        "導入企業数・継続率の数値実績とロゴ一覧",
+        "同業界・同規模企業の導入事例（導入前後の定量ROI）",
+        "G2等の第三者レビュー評価（SQL化率+22%・成約率+21%実績）",
+        "ISMS / Pマーク / SOC2等のセキュリティ認証情報"
       ],
-      "offer_risk_reversal_standard": [
-        "クレカ登録なしの完全無料トライアル期間（14日〜30日）と自動課金なし保証",
-        "3分で料金と機能比較がわかる『サービス概要・料金表PDF』の即時ダウンロード",
-        "専任担当者による初期設定・データ移行代行サポートの明記"
-      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "検討温度差に応じた二段階CTA（即利用層：カード不要の無料トライアル／情報収集層：短時間で読める資料ダウンロード）",
+        "risk_reversal_tactics": [
+          "クレジットカード登録不要・自動課金なし明記",
+          "初期費用・最低契約期間の明示",
+          "導入サポートやオンボーディング支援の明記"
+        ],
+        "optimal_form_fields": "3-6",
+        "recommended_faq_count": "6-10",
+        "microcopy_examples": [
+          "クレジットカード登録不要・無料トライアル",
+          "入力は3項目のみ・すぐに資料ダウンロード",
+          "資料請求後の強引な営業電話は行いません"
+        ]
+      },
       "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 15,
-        "solution_usp": 25,
-        "offer_risk_reversal": 25,
-        "cta_flow": 15
+        "hook": 20,
+        "problem_and_empathy": 15,
+        "solution_and_usp": 25,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 20,
+        "total": 100
       }
     },
     {
       "industry_id": "b2b_consulting_agency",
-      "industry_name": "B2B コンサルティング・マーケティング支援・制作代行",
-      "classification_keywords": [
-        "コンサルティング", "支援", "代行", "運用", "CVR", "CPA", "LTV",
-        "集客", "売上アップ", "リード獲得", "伴走", "戦略", "設計",
-        "個別相談", "無料診断", "ホワイトペーパー", "事例", "顧問"
+      "industry_name_ja": "B2B コンサルティング・マーケティング支援・制作代行",
+      "business_model": "B2B高単価無形支援（個別相談／診断／ホワイトペーパー）",
+      "primary_cv_actions": [
+        "無料診断・課題チェック",
+        "ホワイトペーパー・事例集DL",
+        "無料個別相談・壁打ち予約",
+        "お見積り・問い合わせ"
+      ],
+      "classification_signals": [
+        "コンサルティング",
+        "運用代行",
+        "伴走支援",
+        "制作代行",
+        "戦略設計",
+        "無料相談",
+        "個別相談",
+        "壁打ち",
+        "無料診断",
+        "ホワイトペーパー",
+        "お役立ち資料",
+        "ROI",
+        "ROAS",
+        "リード獲得",
+        "成約率改善",
+        "成功事例",
+        "お見積り・ご相談"
       ],
       "cvr_benchmarks": {
-        "industry_average": "1.5%〜3.0%",
-        "top_5_percent": "6.0%〜10.0%以上（無料診断・資料請求ベース）"
+        "industry_average_or_median": {
+          "unbounce_prof_services_lp_median_pct": 6.1,
+          "wordstream_business_services_search_pct": 4.85,
+          "agency_consulting_estimate_pct": "5.5-6.2",
+          "domestic_prof_services_range_pct": "4.0-5.0",
+          "domestic_direct_consulting_inquiry_pct": "0.5-1.5"
+        },
+        "top_tier_winning_reference": {
+          "b2b_services_top_quartile_range_pct": "9.0-12.0",
+          "unbounce_email_prof_services_pct": 14.0,
+          "diagnostic_target_note": "No standalone top-5% primary stat; use 9.0-12.0%+ for strategy-call/assessment LPs and 3.0%+ for direct high-ticket inquiry LPs."
+        }
       },
-      "fv_mandatory_elements": [
-        "ターゲット企業の明確なボトルネック定義（例：広告費月100万以上でCPAが高騰中のD2C企業へ）",
-        "抽象的な『売上向上』ではなく、支援によって達成した具体的数値実績（例：CVR 1.2%→3.8%改善）",
-        "代表者・責任者の顔写真または明確な経歴・専門領域の提示",
-        "売り込みなし・具体的な診断メリットを提示するマイクロCVオファー"
-      ],
-      "fatal_drop_off_patterns": [
+      "first_view_requirements": {
+        "target_audience_clarity": "支援対象となる業界・フェーズ・規模の特化宣言",
+        "quantitative_value_prop": "支援実績に基づく定量的成果や改善指標の提示",
+        "authority_indicators": "支援社数・コンサルタントの顔写真と実績・メディア掲載",
+        "cta_and_microcopy": "商談よりも低心理負荷の『無料診断/事例集DL』＋『売り込み一切なし』明記"
+      },
+      "top_3_drop_off_bottlenecks": [
         {
-          "pattern": "『何でもできます』型の抽象的コピーによる専門性埋没",
-          "psychological_friction": "戦略から実行まで一気通貫といった一般論ばかりで、自社の業界特有の痛みを本当に理解している専門家か判断できず離脱する。"
+          "rank": 1,
+          "pattern": "初手での『個別相談・商談予約』の強要（コミットメント・ギャップ）",
+          "psychological_mechanism": "情報収集段階の担当者にとって面談は時間投資と営業される警戒心が大きく、即離脱を引き起こす"
         },
         {
-          "pattern": "いきなり『無料個別相談（Zoom商談）』しか出口がない",
-          "psychological_friction": "経営者は『相談＝売り込まれる・1時間拘束される』と警戒するため、事前の有益な診断レポートやサンプル提示なしではCVしない。"
+          "rank": 2,
+          "pattern": "料金目安・契約期間・クライアント側稼働工数の不透明さ",
+          "psychological_mechanism": "予算感や社内リソース負担が読めないため、相談や稟議の前提条件を判断できない"
         },
         {
-          "pattern": "支援プロセス・納品物・費用感のブラックボックス化",
-          "psychological_friction": "契約後に具体的に何をしてくれて、どんな成果物がいつ納品されるのかイメージできず発注を躊躇する。"
+          "rank": 3,
+          "pattern": "汎用コピーによる独自性・専門性の欠如",
+          "psychological_mechanism": "抽象的な総合支援訴求では競合との違いが見えず、自社固有の課題を解決できる確信が持てない"
         }
       ],
       "required_social_proof": [
-        "支援企業の具体的な改善プロセスと数値推移（Before / After）",
-        "クライアント担当者・経営者の実名（またはイニシャル＋業種）推薦コメント",
-        "独自メソッド・フレームワークの図解"
+        "同業界・類似課題の具体的な支援事例（Before課題→施策→After定量数値）",
+        "顧客企業の顔写真付き推薦コメント（CXL研究で記憶定着p=0.0035）",
+        "コンサルタント・専門チームの経歴、登壇、書籍、第三者表彰実績",
+        "取引先企業ロゴ一覧"
       ],
-      "offer_risk_reversal_standard": [
-        "商談不要で受け取れる『自社サイト・導線の無料診断レポート』または『成功事例集PDF』",
-        "無理な営業電話・強引な勧誘を一切行わない旨の明記",
-        "小規模から試せるスポット診断・トライアルパッケージの用意"
-      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "中間コンバージョン設計（無料診断、チェックリスト、ホワイトペーパーは商談直訴比2〜3倍のCVR傾向）",
+        "risk_reversal_tactics": [
+          "『強引な営業・後追い電話なし』の明文化",
+          "料金プラン目安（月額レンジ・最低契約期間）と支援体制の公開",
+          "スポット診断や初月トライアル等の低リスク導線"
+        ],
+        "optimal_form_fields": "3-5",
+        "microcopy_examples": [
+          "まずは現状の課題が分かる『無料診断レポート』を受け取る",
+          "他社様との相見積もり・情報収集段階でも歓迎です",
+          "営業電話は一切いたしません（メールでの資料送付のみ）"
+        ]
+      },
       "scoring_weights": {
-        "hook_3sec": 25,
-        "problem_empathy": 20,
-        "solution_usp": 25,
-        "offer_risk_reversal": 15,
-        "cta_flow": 15
+        "hook": 20,
+        "problem_and_empathy": 20,
+        "solution_and_usp": 30,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 10,
+        "total": 100
       }
     },
     {
-      "industry_id": "d2c_ecommerce",
-      "industry_name": "D2C物販・単品リピート通販（美容・健康食品・ガジェット等）",
-      "classification_keywords": [
-        "初回限定", "定期便", "定期コース", "OFF", "送料無料", "返金保証",
-        "成分", "配合", "実感", "スキンケア", "サプリ", "美容液", "口コミ",
-        "カート", "今すぐ購入", "お一人様", "解約", "縛りなし", "税込"
+      "industry_id": "d2c_repeat_ecommerce",
+      "industry_name_ja": "D2C物販・単品リピート通販（美容・健康食品・ガジェット等）",
+      "business_model": "ダイレクト課金（初回限定オファー／定期コース・フォーム一体型LP）",
+      "primary_cv_actions": [
+        "初回限定価格での定期購入申込",
+        "単品お試し購入",
+        "フォーム一体型LP内での決済完了"
+      ],
+      "classification_signals": [
+        "初回限定",
+        "定期コース",
+        "定期便",
+        "回数縛りなし",
+        "いつでも解約OK",
+        "全額返金保証",
+        "送料無料",
+        "今すぐ購入",
+        "カートに入れる",
+        "お申し込みフォーム",
+        "F2",
+        "お悩み",
+        "満足度",
+        "累計販売",
+        "成分",
+        "医薬部外品",
+        "特定商取引法",
+        "Amazon Pay",
+        "後払い"
       ],
       "cvr_benchmarks": {
-        "industry_average": "2.5%〜4.5%",
-        "top_5_percent": "8.0%〜15.0%以上（新規初回オファー成約率）"
+        "industry_average_or_median": {
+          "unbounce_ecommerce_lp_median_pct": 4.2,
+          "unbounce_beauty_fashion_lp_median_pct": 1.3,
+          "unbounce_food_beverage_lp_median_pct": 7.1,
+          "littledata_shopify_whole_store_median_pct": 1.4,
+          "domestic_general_ec_range_pct": "1.0-3.0"
+        },
+        "top_tier_winning_reference": {
+          "unbounce_ecommerce_top_25_pct": 11.4,
+          "shopify_whole_store_top_10_pct": 4.7,
+          "domestic_branded_search_avg_pct": 10.0,
+          "diagnostic_target_note": "No independent Japanese repeat-D2C LP top-5% dataset exists; use 4.0-6.0%+ for cold social/display LPs and 10.0-15.0%+ for advertorial-warmed or branded search LPs."
+        }
       },
-      "fv_mandatory_elements": [
-        "ターゲットの切実な悩みと理想の未来を突くメインコピー",
-        "商品パッケージ＋『初回◯%OFF・◯◯円（税込）』の視認性の高いオファーバッジ",
-        "累計販売数・楽天/Amazonランキング1位・専門家監修などの信頼アイコン",
-        "『回数縛りなし・いつでも解約OK』の安心マイクロコピー"
-      ],
-      "fatal_drop_off_patterns": [
+      "first_view_requirements": {
+        "message_match": "広告クリエイティブの訴求文言・画像トーンとLPファーストビューの完全一致",
+        "offer_and_subscription_clarity": "初回特別価格の明示と、定期購入の旨・2回目以降価格・縛り有無を初回価格と同等視認性で表示（特商法順守）",
+        "authority_indicators": "累計販売数・ランキング受賞（調査概要注記付き）",
+        "cta_and_microcopy": "フォームへ即移動するCTA＋『回数縛りなし』『送料無料』『全額返金保証』"
+      },
+      "top_3_drop_off_bottlenecks": [
         {
-          "pattern": "定期購入の継続回数縛り・2回目以降価格・解約方法の隠蔽",
-          "psychological_friction": "購入ボタン周辺で定期の条件や解約方法（Webで完結するか等）が見えないと、消費者は『定期トラブル』を恐れてカート直前で9割離脱する。"
+          "rank": 1,
+          "pattern": "定期縛り・2回目以降価格・送料の隠蔽によるカート直前離脱",
+          "psychological_mechanism": "Baymard調査でカート離脱の40%は追加費用過多・12%は総額不明が原因。さらに改正特商法違反の表示は不信感と契約取消リスクを生む"
         },
         {
-          "pattern": "決済最終画面での『送料・手数料の突発加算』",
-          "psychological_friction": "LP上で送料無料のように見せておきながら、一定金額未満の送料やクール便代が最終確認画面で初めて加算されるとカゴ落ちが激増する。"
+          "rank": 2,
+          "pattern": "LPから別カートページへの画面遷移",
+          "psychological_mechanism": "購買意欲が高まった状態で別ページへ遷移・強制会員登録（離脱理由18%）を求めると、約7割がフォーム段階で離脱する"
         },
         {
-          "pattern": "外部カートドメインへの強制遷移とフォーム入力の煩雑さ",
-          "psychological_friction": "LPから別ドメインのECカートへ飛んで会員登録を強制されると熱量が冷め、離脱する（LP一体型フォームが理想）。"
+          "rank": 3,
+          "pattern": "決済フォームの入力負荷と決済手段不足",
+          "psychological_mechanism": "長すぎるチェックアウト（米国平均23.48要素 vs 理想12〜14要素が離脱17%）、カード情報への不信（19%）、決済手段不足（9%）が決済完了を阻む"
         }
       ],
       "required_social_proof": [
-        "実在する愛用者のリアルなレビュー・満足度調査データ（調査機関・母数明記）",
-        "医師・研究員・専門家による開発背景と配合成分のエビデンス",
-        "SNS・雑誌掲載実績"
+        "写真付きユーザーレビュー・UGC（SNS投稿や使用実感の声）",
+        "成分・機能・第三者試験データ（薬機法・景表法・健康増進法の適正範囲内）",
+        "専門家・開発者コメント（ステマ規制対応のPR・関与表記明示）",
+        "累計販売実績・満足度調査（調査方法・N数・期間の注記必須）"
       ],
-      "offer_risk_reversal_standard": [
-        "購入ボタン直上の『継続回数の縛りなし・次回お届け◯日前までマイページ/LINEで解約可能』明記",
-        "初回全額返金保証（またはサイズ交換保証）のわかりやすい条件提示",
-        "Amazon Pay / Apple Pay等のワンクリック決済・LP一体型チャットフォーム"
-      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "LP下部埋め込み型『フォーム一体型LP』＋初回大幅割引オファー＋回数縛りなし定期コース",
+        "risk_reversal_tactics": [
+          "改正特商法準拠の最終確認画面6項目（各回および総分量・価格・支払時期・引渡時期・申込期間・解約条件）の明示",
+          "定期購入の回数縛りなし・スキップ/周期変更/Webマイページ解約対応",
+          "全額返金保証（適用条件の明確化）および送料無料",
+          "Amazon Pay / Apple Pay / 後払い等の多様な決済手段"
+        ],
+        "optimal_checkout_elements": "12-14",
+        "microcopy_examples": [
+          "定期回数のお約束（縛り）はありません・次回発送前の変更OK",
+          "郵便番号で住所を自動入力・フォーム一体型でそのまま完了",
+          "返品・全額返金保証の条件明記で安心お試し"
+        ]
+      },
       "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 15,
-        "solution_usp": 20,
-        "offer_risk_reversal": 30,
-        "cta_flow": 15
+        "hook": 25,
+        "problem_and_empathy": 15,
+        "solution_and_usp": 15,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 25,
+        "total": 100
       }
     },
     {
-      "industry_id": "high_ticket_education",
-      "industry_name": "高単価無形サービス・オンラインスクール・コーチング",
-      "classification_keywords": [
-        "スクール", "講座", "カリキュラム", "受講生", "未経験", "副業",
-        "フリーランス", "独立", "キャリア", "年収", "無料セミナー", "動画講座",
-        "LINE登録", "個別カウンセリング", "サポート", "添削", "卒業生", "スキル"
+      "industry_id": "high_ticket_education_coaching",
+      "industry_name_ja": "高単価無形サービス・オンラインスクール・コーチング",
+      "business_model": "2ステップリード獲得（無料動画講座／セミナー／公式LINE登録→個別相談）",
+      "primary_cv_actions": [
+        "公式LINE友だち追加",
+        "無料動画講座・メール講座登録",
+        "無料オンラインセミナー申込",
+        "無料カウンセリング・説明会予約"
+      ],
+      "classification_signals": [
+        "無料動画講座",
+        "オンラインスクール",
+        "コーチング",
+        "LINE登録",
+        "友だち追加",
+        "無料セミナー",
+        "ウェビナー",
+        "個別面談",
+        "無料特典",
+        "カリキュラム",
+        "受講生の声",
+        "未経験から",
+        "キャリア",
+        "スキル習得",
+        "期間限定",
+        "今すぐ無料で受け取る",
+        "定員"
       ],
       "cvr_benchmarks": {
-        "industry_average": "8.0%〜15.0%（LINE登録・無料セミナー申込）",
-        "top_5_percent": "25.0%〜40.0%以上（LINE登録・無料動画オプトイン）"
+        "industry_average_or_median": {
+          "unbounce_education_lp_median_pct": 8.4,
+          "wordstream_education_search_pct": 13.14,
+          "wordstream_meta_education_leads_pct": "10.08-15.87",
+          "domestic_general_education_site_pct": 3.3,
+          "domestic_practitioner_optin_baseline_pct": 10.0
+        },
+        "top_tier_winning_reference": {
+          "unbounce_education_email_pct": 14.1,
+          "domestic_practitioner_b2c_optin_target_pct": "15.0+",
+          "diagnostic_target_note": "No independent Japanese coaching/LINE opt-in top-5% dataset exists; practitioner target puts strong B2C opt-in LPs at 15.0%+ (and direct seminar/consultation booking LPs at 6.0-10.0%+)."
+        }
       },
-      "fv_mandatory_elements": [
-        "『誰が・どのくらいの期間で・どうなれるか』の明確なベネフィット提示",
-        "講師・代表者の実績と『なぜ教えるのか』の信頼ストーリー",
-        "無料登録で即座に手に入る豪華特典（動画・テンプレート・診断）のビジュアル化",
-        "『完全無料・スマホで30秒』の低ハードルCTAボタン"
-      ],
-      "fatal_drop_off_patterns": [
+      "first_view_requirements": {
+        "target_and_transformation": "現在の悩み（Before）と習得後の具体的未来（After）の明確な約束",
+        "tangible_lead_magnet_visual": "無料動画・PDF教材・特典パックのモックアップ画像とボリューム明示",
+        "authority_indicators": "指導実績数・受講生成果・講師の顔写真と実績",
+        "cta_and_microcopy": "『LINEで無料動画を受け取る』＋『完全無料・いつでもブロック可能』"
+      },
+      "top_3_drop_off_bottlenecks": [
         {
-          "pattern": "怪しさ・情報商材感の払拭不足（再現性の根拠欠如）",
-          "psychological_friction": "『誰でも簡単に月◯万円』といった煽り表現ばかりで、具体的な学習ステップや挫折させないサポート体制が見えず警戒されて離脱する。"
+          "rank": 1,
+          "pattern": "LP段階でいきなり高額講座販売や個別面談・前金を要求",
+          "psychological_mechanism": "教育商材は無料コンテンツ提供では高く成約するが、初手で面談や受講料前払いを求めると警戒心からCVRが急落する"
         },
         {
-          "pattern": "オプトイン（LINE登録）前の個人情報要求過多",
-          "psychological_friction": "無料動画や資料を受け取るだけなのに、最初から本名・電話番号・アンケート10問などを要求して離脱させる。"
+          "rank": 2,
+          "pattern": "誇大広告・情報商材風の煽り表現による不信感",
+          "psychological_mechanism": "根拠なき収益煽り表現や運営実態の不透明さは、詐欺的商材への警戒心から即離脱と景表法リスクを招く"
         },
         {
-          "pattern": "受講生の実績が特定の一部（スーパーマン）に偏っている",
-          "psychological_friction": "自分と同じ属性（会社員・主婦・初心者など）のリアルな変化事例がないため『自分には無理だ』と判断される。"
+          "rank": 3,
+          "pattern": "カリキュラムと登録後ステップの曖昧さ",
+          "psychological_mechanism": "『登録した後に何が届き、どう学べるのか』が具体化されていないと、LINEやメールを登録する心理的リスクが上回る"
         }
       ],
       "required_social_proof": [
-        "属性別（年齢・職業・開始前の状態）の受講生インタビューと具体的成果",
-        "カリキュラムの全体像・添削や質問対応の実際の画面キャプチャ",
-        "メディア掲載・法人導入実績"
+        "受講生の実名/顔出しインタビュー・具体的な変化実績（動画やビフォーアフター事例）",
+        "カリキュラム全体像とサポート体制（添削・質問対応等）の具体的開示",
+        "講師・監修者の実績数値（支援実績、指導年数等）",
+        "特定商取引法に基づく運営会社情報・プライバシーポリシー"
       ],
-      "offer_risk_reversal_standard": [
-        "LINE友だち追加のみで即座に受け取れる実用特典（PDF・動画・診断ツール）",
-        "個別相談での強引なクロージング一切なし宣言",
-        "クーリングオフ・途中解約返金規定の透明な開示"
-      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "無料動画講座・診断テンプレート等の具体的『無料特典パック』をフックにしたLINE登録またはメールアドレス単一項目オプトイン",
+        "risk_reversal_tactics": [
+          "個人情報の最小化（LINE友だち追加のみ、またはメール1項目：Unbounce分析で13.4%CV）",
+          "登録後に受け取れる特典リストの明確化",
+          "不要な場合のワンクリック解除・ブロック自由の明記"
+        ],
+        "optimal_form_fields": "1-2 (or LINE 1-tap)",
+        "microcopy_examples": [
+          "友だち追加後、すぐに無料動画講座が届きます",
+          "完全無料・不要になったらいつでもブロック可能です",
+          "メールアドレス入力のみ・すぐに特典を受け取る"
+        ]
+      },
       "scoring_weights": {
-        "hook_3sec": 25,
-        "problem_empathy": 20,
-        "solution_usp": 20,
-        "offer_risk_reversal": 20,
-        "cta_flow": 15
+        "hook": 25,
+        "problem_and_empathy": 25,
+        "solution_and_usp": 20,
+        "offer_and_risk_reversal": 15,
+        "cta_and_flow": 15,
+        "total": 100
       }
     },
     {
-      "industry_id": "professional_services_b2c",
-      "industry_name": "士業（税理士・弁護士・社労士等）・B2C専門サービス",
-      "classification_keywords": [
-        "弁護士", "税理士", "司法書士", "行政書士", "社労士", "事務所",
-        "相続", "債務整理", "離婚", "交通事故", "法人設立", "顧問税理士",
-        "無料相談", "着手金", "成功報酬", "秘密厳守", "土日対応", "オンライン面談"
+      "industry_id": "legal_professional_b2c",
+      "industry_name_ja": "士業（税理士・弁護士・社労士等）・B2C専門サービス",
+      "business_model": "高緊急度・高専門性リード獲得（無料査定／減額診断／初回相談予約）",
+      "primary_cv_actions": [
+        "初回無料相談予約",
+        "匿名・無料診断（減額/慰謝料/相続税シミュレーター）",
+        "電話相談（Click-to-Call）",
+        "見積もり・問い合わせフォーム送信"
+      ],
+      "classification_signals": [
+        "弁護士",
+        "税理士",
+        "社労士",
+        "司法書士",
+        "行政書士",
+        "無料法律相談",
+        "初回相談無料",
+        "無料査定",
+        "減額診断",
+        "相続",
+        "離婚",
+        "債務整理",
+        "顧問税理士",
+        "助成金",
+        "補助金",
+        "秘密厳守",
+        "24時間受付",
+        "お電話でのご相談"
       ],
       "cvr_benchmarks": {
-        "industry_average": "2.0%〜4.0%",
-        "top_5_percent": "6.5%〜11.0%以上（無料相談・LINE査定・電話問い合わせ）"
+        "industry_average_or_median": {
+          "unbounce_legal_lp_median_pct": 6.3,
+          "unbounce_finance_lp_median_pct": 8.3,
+          "first_page_sage_legal_whole_site_pct": 7.4,
+          "wordstream_legal_search_pct": 5.55,
+          "ruler_legal_call_inclusive_pct": 7.9,
+          "domestic_prof_services_range_pct": "4.0-5.0"
+        },
+        "top_tier_winning_reference": {
+          "legal_top_quartile_pct": "12.0+",
+          "unbounce_finance_top_25_pct": 26.1,
+          "diagnostic_target_note": "No standalone top-5% primary stat; legal LP conversions are 56.3% phone calls and 43.7% web forms (Ruler 2026). Benchmark consultation LPs against the 12.0%+ legal top-quartile and diagnostic/finance-adjacent LPs up to 26.1%."
+        }
       },
-      "fv_mandatory_elements": [
-        "専門特化分野の明示（例：相続税申告・不動産評価に特化した税理士法人）",
-        "相談実績件数・解決事例数・顧客満足度の具体的数値",
-        "代表士業の顔写真と『初回相談無料・秘密厳守』の安心バッジ",
-        "スマホ画面下部に固定された『電話・LINE・Web予約』の分かりやすい導線"
-      ],
-      "fatal_drop_off_patterns": [
+      "first_view_requirements": {
+        "practice_area_specificity": "専門分野の明確な絞り込み（例：『相続専門』『交通事故の示談交渉』）",
+        "authority_and_human_trust": "所属会・資格登録情報、解決実績件数、担当専門家の顔写真",
+        "cost_and_urgency_relief": "『初回相談無料』『24時間受付・即日対応』",
+        "dual_cta_and_microcopy": "電話ワンタップボタン＋フォームCTA＋『秘密厳守・ご家族や職場に知られず相談可能』"
+      },
+      "top_3_drop_off_bottlenecks": [
         {
-          "pattern": "専門用語の羅列と料金総額の分かりにくさ",
-          "psychological_friction": "『着手金◯%＋報酬金◯%』という表記だけでは最終的にいくらかかるか分からず、相談したら高額請求されるのではと恐れて離脱する。"
+          "rank": 1,
+          "pattern": "難解な法律・専門用語による心理的疎外",
+          "psychological_mechanism": "難しい言葉とCVRの-24.3%相関が直撃し、『自分に関係あるか分からない・敷居が高い』と感じて離脱する"
         },
         {
-          "pattern": "事務所の敷居の高さ・冷たい印象",
-          "psychological_friction": "法律条文や堅苦しい文章ばかりで、切羽詰まった相談者が『怒られそう・話しにくそう』と感じて別事務所へ流れる。"
+          "rank": 2,
+          "pattern": "報酬体系の不透明さと『相談＝高額請求』への恐怖",
+          "psychological_mechanism": "着手金や成功報酬の目安が書かれていないと、相談ボタンを押した瞬間に契約・高額請求される不安が勝る"
         },
         {
-          "pattern": "夜間・休日の相談受付導線の欠如",
-          "psychological_friction": "悩み検索は平日夜や土日に集中するため、電話受付時間外に『24時間受付のLINE・Web仮予約』が目立たないと機会損失になる。"
+          "rank": 3,
+          "pattern": "電話導線の軽視と返信レスポンスの遅延",
+          "psychological_mechanism": "法務分野はCVの56.3%が電話で発生し、5分以内対応(21%成約)と翌日対応(2.3%)で大きく差が開くため、電話不可や回答遅れは致命傷となる"
         }
       ],
       "required_social_proof": [
-        "具体的な解決事例（相談前の状況 → 解決策 → 減額・獲得できた金額結果）",
-        "依頼者からの直筆アンケート・感謝の声",
-        "所属弁護士会・税理士会・メディア解説実績"
+        "具体的な解決事例（相談前の状況・解決プロセス・経済的メリット数値）",
+        "弁護士・税理士等の資格登録番号、顔写真、経歴プロフィール",
+        "依頼者からの感謝の声・アンケート評価",
+        "メディア解説実績・著書・顧問実績"
       ],
-      "offer_risk_reversal_standard": [
-        "初回相談無料（時間制限や延長料金の有無を明記）",
-        "ケース別のモデル料金シミュレーション表（総額目安の提示）",
-        "匿名・LINEチャットでの事前簡易診断の用意"
-      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "本相談前の『匿名・簡易シミュレーター（無料査定・減額診断）』または『完全無料の初回個別相談』",
+        "risk_reversal_tactics": [
+          "着手金0円・完全成功報酬プランまたは明確な料金表の提示",
+          "『相談のみ・他事務所比較中でもOK』『契約の強制なし』明記",
+          "徹底した秘密厳守・匿名相談可・土日夜間対応"
+        ],
+        "optimal_form_fields": "3-4",
+        "microcopy_examples": [
+          "ご相談だけでも歓迎・費用が明確になってからご判断ください",
+          "匿名OK・簡単な質問で無料診断スタート",
+          "秘密厳守｜平日夜間・土日祝も無料相談受付中"
+        ]
+      },
       "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 25,
-        "solution_usp": 20,
-        "offer_risk_reversal": 20,
-        "cta_flow": 15
+        "hook": 20,
+        "problem_and_empathy": 20,
+        "solution_and_usp": 25,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 15,
+        "total": 100
       }
     },
     {
-      "industry_id": "local_clinic_realestate",
-      "industry_name": "地域密着型店舗・自由診療クリニック・不動産・リフォーム",
-      "classification_keywords": [
-        "クリニック", "治療", "施術", "症例", "カウンセリング", "院長",
-        "リフォーム", "工務店", "不動産", "査定", "見積もり", "施工事例",
-        "アクセス", "駅徒歩", "駐車場", "予約", "キャンペーン", "保証"
+      "industry_id": "local_clinic_realestate_reform",
+      "industry_name_ja": "地域密着型店舗・クリニック・不動産・リフォーム",
+      "business_model": "来店・来場・現地調査・査定予約（エリア限定・相見積もり競合型）",
+      "primary_cv_actions": [
+        "来店・来院・Web予約",
+        "無料カウンセリング申込",
+        "無料見積もり・現地調査依頼",
+        "不動産無料査定・内見予約"
+      ],
+      "classification_signals": [
+        "来店予約",
+        "来場予約",
+        "無料カウンセリング",
+        "Web予約",
+        "空き状況",
+        "無料見積もり",
+        "現地調査",
+        "無料査定",
+        "施工事例",
+        "症例写真",
+        "ビフォーアフター",
+        "駅徒歩",
+        "駐車場",
+        "エリア限定",
+        "完全予約制",
+        "口コミ",
+        "院長",
+        "一級建築士",
+        "内見予約"
       ],
       "cvr_benchmarks": {
-        "industry_average": "2.0%〜3.5%",
-        "top_5_percent": "6.0%〜10.0%以上（来院・来場予約・無料査定）"
+        "industry_average_or_median": {
+          "healthcare_lp_median_pct": 5.4,
+          "wordstream_dentists_search_pct": 10.67,
+          "wordstream_home_improvement_search_pct": 8.05,
+          "wordstream_real_estate_search_pct": 3.7,
+          "domestic_beauty_clinic_range_pct": "2.0-5.0",
+          "domestic_real_estate_range_pct": "1.0-2.4"
+        },
+        "top_tier_winning_reference": {
+          "healthcare_top_quartile_pct": "10.0+",
+          "home_improvement_lead_page_benchmark_pct": 7.8,
+          "real_estate_valuation_offer_pct": "8.0-15.0",
+          "real_estate_showing_offer_pct": "3.0-6.0",
+          "home_services_phone_conversion_pct": 46.0,
+          "diagnostic_target_note": "No standalone top-5% primary stat; benchmark healthcare/clinic LPs against 10.0%+ top quartile, home improvement around 8.0%+, real estate valuation LPs at 8.0-15.0%, and showing LPs at 3.0-6.0%."
+        }
       },
-      "fv_mandatory_elements": [
-        "エリア名＋専門強み（例：秋葉原駅徒歩3分・刈り上げない高密度自毛植毛）",
-        "症例数・施工実績・Google口コミ評価などの客観的信頼指標",
-        "院長・担当者の顔写真と清潔感・安心感のあるビジュアル",
-        "検討初期層向けの『無料カウンセリング / 簡易費用シミュレーション』CTA"
-      ],
-      "fatal_drop_off_patterns": [
+      "first_view_requirements": {
+        "local_area_and_access": "対応エリア・店舗名・駅徒歩分数・駐車場有無の即時表示",
+        "price_and_menu_anchor": "料金目安・キャンペーン価格（例：『初回カウンセリング0円』『施工費〇〇万円〜』）",
+        "visual_facility_and_staff": "院内・店舗の清潔感ある写真、または院長・施工責任者の顔写真",
+        "cta_and_microcopy": "『空き状況を確認して予約』『無料見積もり』＋地域口コミ評価・『しつこい営業なし』"
+      },
+      "top_3_drop_off_bottlenecks": [
         {
-          "pattern": "『月額◯円〜』のローン表記と実際の総額・頭金条件のギャップ",
-          "psychological_friction": "安い月額表記で釣っておきながら、下部の小さな注記で『総額100万円超・頭金20万円・実質年率9%』と分かると不信感で即離脱する。"
+          "rank": 1,
+          "pattern": "対応エリア・アクセス・料金目安の不明瞭さ",
+          "psychological_mechanism": "地域限定ニーズのユーザーは『通える場所か』『予算に合うか』を3秒で判断するため、情報欠落は即離脱に繋がる"
         },
         {
-          "pattern": "複数メニュー・術式・プランの比較表欠如による決定疲れ",
-          "psychological_friction": "専門名称のプランが並んでいるだけで、費用差・ダウンタイム・メリットの違いが一目で比較できず選ぶのを諦める。"
+          "rank": 2,
+          "pattern": "別ページ遷移の煩雑な予約・見積もりフォーム",
+          "psychological_mechanism": "国内クリニックLPO事例（N=8）でもフォーム埋め込みが最重要改善策であった通り、別ページ遷移や自由記述の多いフォームはスマホ離脱を招く"
         },
         {
-          "pattern": "CTA導線の過剰分散（Web・LINE・電話・モニター・相談室など5系統以上）",
-          "psychological_friction": "出口が多すぎてスマホ閲覧時にどこから申し込むのが一番お得でハードルが低いか分からず離脱する。"
+          "rank": 3,
+          "pattern": "症例・施工事例と地域口コミの不足による相見積もり敗退",
+          "psychological_mechanism": "リフォーム等の発注者は平均4〜5社で相見積もりを取るため、ビフォーアフター写真や第三者口コミがないと候補から外れる"
         }
       ],
       "required_social_proof": [
-        "症例写真・施工前後のビフォーアフター（費用・期間・リスク副作用の明記）",
-        "院長・代表者の資格、学会所属、自身の体験ストーリー",
-        "Googleマップ口コミ評価・患者/施主の声"
+        "地域・物件・施術別の施工事例/症例ビフォーアフター写真（価格・工期・リスク/副作用の併記）",
+        "Googleビジネスプロフィール等の第三者口コミ件数と評価スコア",
+        "医師・院長・一級建築士・宅地建物取引士等の有資格者プロフィール",
+        "地域での創業年数・累計施工/診療実績・アフター保証制度"
       ],
-      "offer_risk_reversal_standard": [
-        "無理な当日契約・アップセルをしない旨の明記",
-        "LINEで写真を送るだけの簡易見積もり・グラフト/費用診断",
-        "全額返金保証・アフターケア無料保証の明示"
-      ],
+      "offer_and_risk_reversal": {
+        "optimal_offer_structure": "LP内埋め込みフォームまたは選択式ステップフォーム（物件種別・希望日時・悩み選択）＋ワンタップ電話予約の併用",
+        "risk_reversal_tactics": [
+          "『現地調査・見積もり完全無料』『見積もり後のキャンセルOK』",
+          "『机上査定（訪問なし）対応』『強引な営業・訪問販売一切なし』",
+          "施工後の長期保証・医療説明の透明性（自由診療のリスク・総額明記）"
+        ],
+        "optimal_form_fields": "3-5 (or step-form)",
+        "microcopy_examples": [
+          "見積もり後のしつこい営業電話は一切いたしません",
+          "訪問なしの机上査定もOK！簡単入力で依頼完了",
+          "Webから24時間予約受付中・空き枠をすぐ確認"
+        ]
+      },
       "scoring_weights": {
-        "hook_3sec": 20,
-        "problem_empathy": 15,
-        "solution_usp": 25,
-        "offer_risk_reversal": 25,
-        "cta_flow": 15
+        "hook": 25,
+        "problem_and_empathy": 15,
+        "solution_and_usp": 20,
+        "offer_and_risk_reversal": 20,
+        "cta_and_flow": 20,
+        "total": 100
       }
     }
   ]
