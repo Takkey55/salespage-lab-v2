@@ -573,7 +573,7 @@
                     <div class="score-card">
                         <div class="score-title">推定スクロール離脱リスク</div>
                         <div class="score-value score-warning" id="scoreBounce">78<span style="font-size: 1.1rem;">%</span></div>
-                        <div class="score-desc" id="scoreBounceDesc">最初の画面で約4人中3人がスワイプ離脱する構造摩擦</div>
+                        <div class="score-desc" id="scoreBounceDesc">冒頭〜途中スクロールでの推定離脱リスク</div>
                     </div>
                     <div class="score-card">
                         <div class="score-title">成約率（CVR）改善伸びしろ</div>
@@ -705,6 +705,7 @@
    - 本文の内容から正確な業種カテゴリ（例：クラウドファンディング／動画編集支援ツール、オンライン講座・セールス教育、B2B SaaS、D2C単品通販など）を判定し、その業種に合った自然な言葉だけで解説すること。
 4. 「〜を分かりやすく明示した上で、ボタンのすぐ近くに『〜』を添えてみてください」のような機械的な穴埋め定型文や、システム開発者用語（基準照合、処方簿、1-2 (or LINE 1-tap)等）を一切使わないこと。
 5. 『Before → After』の1箇所リライト提案では、対象ページ内の「実際に改善すべき見出しや導入文（1箇所）」をそのまま『before』に置き、ターゲットの悩みと得られるベネフィットが自然に伝わるプロの書き換え案を『after』に作成すること。
+   ※重要：『after』を作成する際、元のページ本文に記載のない架空の数値（例：「50%削減」「8割削減」「◯%OFF」など）や根拠のない誇張表現を絶対に創作しないこと。元のページに書かれている事実・特徴・ターゲットの悩みとベネフィットのみをベースに、誠実で自然な改善コピーを作成すること。
 6. 以下のJSON構造のみで出力すること（Markdownのコードブロック記号は不要）。
 
 {
@@ -916,8 +917,12 @@ ${cleanBody}`;
             const scoreNumEl = document.querySelector('.score-card:nth-child(1) .score-value');
             if (scoreNumEl) scoreNumEl.innerHTML = (r.total_score || 68) + '<span style="font-size: 1rem; color: var(--text-muted); font-weight: 600;">/100</span>';
 
+            const riskPct = r.scroll_risk_pct || 52;
             const riskNumEl = document.querySelector('.score-card:nth-child(2) .score-value');
-            if (riskNumEl) riskNumEl.innerHTML = (r.scroll_risk_pct || 52) + '<span style="font-size: 1.1rem;">%</span>';
+            if (riskNumEl) riskNumEl.innerHTML = riskPct + '<span style="font-size: 1.1rem;">%</span>';
+
+            const riskDescEl = document.getElementById('scoreBounceDesc');
+            if (riskDescEl) riskDescEl.innerText = `訪問者の約${riskPct}%が冒頭〜途中で離脱する恐れがあります`;
 
             const cvrNumEl = document.querySelector('.score-card:nth-child(3) .score-value');
             if (cvrNumEl) cvrNumEl.innerHTML = escapeHtml(r.cvr_benchmark_short || '上位層水準');
