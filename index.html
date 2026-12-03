@@ -1286,8 +1286,7 @@
         function evaluateFiveAxes(ind, text, url, targetUser) {
             const w = ind.scoring_weights;
             const corpus = (text || '') + ' ' + (url || '');
-            const lines = (text || '').split(/
-+/).map(l => l.trim()).filter(l => l.length > 0);
+            const lines = (text || '').split(/\r?\n+/).map(l => l.trim()).filter(l => l.length > 0);
             const firstLine = lines[0] || (url ? url : '（入力テキストなし）');
 
             // Empirical signal checks on actual input
