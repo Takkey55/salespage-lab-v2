@@ -748,5 +748,57 @@
         </div>
         <p>&copy; 2026 Funnel Architect Advisory. All rights reserved.</p>
     </footer>
+    <script>
+        (function initSurgeryTracking() {
+            function getSrc() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const raw = params.get('src');
+                    if (raw) {
+                        const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+                        if (cleaned) {
+                            sessionStorage.setItem('faa_src', cleaned);
+                            return cleaned;
+                        }
+                    }
+                    const saved = sessionStorage.getItem('faa_src');
+                    if (saved) return saved;
+                } catch (e) {}
+                return 'direct';
+            }
+
+            function track(eventName) {
+                try {
+                    fetch('/api/track', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ event: eventName, src: getSrc() }),
+                        keepalive: true
+                    }).catch(() => {});
+                } catch (e) {}
+            }
+
+            const src = getSrc();
+            try {
+                if (!sessionStorage.getItem('faa_visited_surgery')) {
+                    sessionStorage.setItem('faa_visited_surgery', '1');
+                    track('surgery_visit');
+                }
+            } catch (e) {
+                track('surgery_visit');
+            }
+
+            document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(link) {
+                try {
+                    const u = new URL(link.getAttribute('href'));
+                    u.searchParams.set('client_reference_id', src);
+                    link.setAttribute('href', u.toString());
+                } catch (e) {}
+                link.addEventListener('click', function() {
+                    track('checkout_click');
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

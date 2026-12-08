@@ -799,6 +799,8 @@ ${cleanBody}`;
                 return;
             }
 
+            faaTrack('audit_run', { pageType });
+
             document.getElementById('auditForm').style.display = 'none';
             document.getElementById('resultBox').style.display = 'none';
             document.getElementById('loadingBox').style.display = 'block';
@@ -1016,4 +1018,58 @@ ${cleanBody}`;
             if (!str) return '';
             return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         }
+
+        function faaGetSrc() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const raw = params.get('src');
+                if (raw) {
+                    const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+                    if (cleaned) {
+                        sessionStorage.setItem('faa_src', cleaned);
+                        return cleaned;
+                    }
+                }
+                const saved = sessionStorage.getItem('faa_src');
+                if (saved) return saved;
+            } catch (e) {}
+            return 'direct';
+        }
+
+        function faaTrack(eventName, extra) {
+            try {
+                const payload = Object.assign({ event: eventName, src: faaGetSrc() }, extra || {});
+                fetch('/api/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    keepalive: true
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        (function initFaaTracking() {
+            const src = faaGetSrc();
+            try {
+                if (!sessionStorage.getItem('faa_visited_audit')) {
+                    sessionStorage.setItem('faa_visited_audit', '1');
+                    faaTrack('visit');
+                }
+            } catch (e) {
+                faaTrack('visit');
+            }
+
+            document.querySelectorAll('a[href*="/surgery"]').forEach(function(link) {
+                try {
+                    const u = new URL(link.getAttribute('href'), window.location.origin);
+                    if (src && src !== 'direct') {
+                        u.searchParams.set('src', src);
+                        link.setAttribute('href', u.pathname + u.search + u.hash);
+                    }
+                } catch (e) {}
+                link.addEventListener('click', function() {
+                    faaTrack('detail_click');
+                });
+            });
+        })();
     </script>
