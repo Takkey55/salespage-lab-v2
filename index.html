@@ -1038,7 +1038,10 @@ ${cleanBody}`;
 
         function faaTrack(eventName, extra) {
             try {
-                const payload = Object.assign({ event: eventName, src: faaGetSrc() }, extra || {});
+                const payload = Object.assign(
+                    { event: eventName, src: faaGetSrc(), referrer: document.referrer || '' },
+                    extra || {}
+                );
                 fetch('/api/track', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -1058,6 +1061,33 @@ ${cleanBody}`;
             } catch (e) {
                 faaTrack('visit');
             }
+
+            // Track 50% scroll depth (measures whether visitor read past FV)
+            let scrollTracked = false;
+            window.addEventListener('scroll', function() {
+                if (scrollTracked) return;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (docHeight > 0 && (window.scrollY / docHeight) >= 0.5) {
+                    scrollTracked = true;
+                    faaTrack('scroll_50');
+                }
+            }, { passive: true });
+
+            // Track first form interaction (measures input friction vs FV bounce)
+            let focusTracked = false;
+            [
+                ['pageUrlInput', 'url'],
+                ['pageImage', 'image'],
+                ['auditText', 'text']
+            ].forEach(function(pair) {
+                const el = document.getElementById(pair[0]);
+                if (!el) return;
+                el.addEventListener('focus', function() {
+                    if (focusTracked) return;
+                    focusTracked = true;
+                    faaTrack('form_focus', { field: pair[1] });
+                });
+            });
 
             document.querySelectorAll('a[href*="/surgery"]').forEach(function(link) {
                 try {
